@@ -12,9 +12,26 @@ class SecurityController extends AbstractController
     #[Route(path: '/login', name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
-        // if ($this->getUser()) {
-        //     return $this->redirectToRoute('target_path');
-        // }
+        if ($this->getUser()) {
+            $user = $this->getUser();
+
+            $roleRoutes = [
+                'ROLE_ADMIN' => 'app_home_admin',
+                'ROLE_STUDENT' => 'app_home_student',
+                'ROLE_COLLABORATOR_PROFESSOR' => 'app_home_professor',
+                'ROLE_COLLABORATOR_ORGANIZATION' => 'app_home_organization',
+                'ROLE_BENEFICIARY' => 'app_home_beneficiary',
+            ];
+
+            foreach ($roleRoutes as $role => $route) {
+                if (in_array($role, $user->getRoles())) {
+                    return $this->redirectToRoute($route);
+                }
+            }
+
+            // si no tiene rol conocido → redirigir al login
+            return $this->redirectToRoute('app_logout');
+        }
 
         // get the login error if there is one
         $error = $authenticationUtils->getLastAuthenticationError();

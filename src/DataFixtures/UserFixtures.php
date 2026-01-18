@@ -44,14 +44,14 @@ class UserFixtures extends Fixture
         );
         $manager->persist($professor);
 
-        // COLLABORATOR ENTITY
-        $entityCollaborator = new User();
-        $entityCollaborator->setEmail('entity@example.com');
-        $entityCollaborator->setRoles(['ROLE_USER', 'ROLE_COLLABORATOR_ENTITY']);
-        $entityCollaborator->setPassword(
-            $this->passwordHasher->hashPassword($entityCollaborator, '1234')
+        // COLLABORATOR ORGANIZATION
+        $organization = new User();
+        $organization->setEmail('organization@example.com');
+        $organization->setRoles(['ROLE_USER', 'ROLE_COLLABORATOR_ORGANIZATION']);
+        $organization->setPassword(
+            $this->passwordHasher->hashPassword($organization, '1234')
         );
-        $manager->persist($entityCollaborator);
+        $manager->persist($organization);
 
         // BENEFICIARY
         $beneficiary = new User();
@@ -61,6 +61,23 @@ class UserFixtures extends Fixture
             $this->passwordHasher->hashPassword($beneficiary, '1234')
         );
         $manager->persist($beneficiary);
+
+        // USUARIO SIN ROL
+        $sinRol = new User();
+        $sinRol->setEmail('sinRol@example.com');
+        $sinRol->setPassword(
+            $this->passwordHasher->hashPassword($sinRol, '1234')
+        );
+        $manager->persist($sinRol);
+
+        // USUARIO ROL INEXISTENTE: otro rol distinto de los aceptados
+        $rolInexistente = new User();
+        $rolInexistente->setEmail('rolInexistente@example.com');
+        $rolInexistente->setRoles(['ROLE_INEXISTENTE']);
+        $rolInexistente->setPassword(
+            $this->passwordHasher->hashPassword($rolInexistente, '1234')
+        );
+        $manager->persist($rolInexistente);
 
         $manager->flush();
     }
