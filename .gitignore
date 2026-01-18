@@ -18,3 +18,13 @@
 .phpunit.result.cache
 /phpunit.xml
 ###< symfony/phpunit-bridge ###
+
+# IDE / editor
+/.idea/
+*.iml
+
+# Node
+/node_modules/
+
+# Symfony locks
+/symfony.lock
