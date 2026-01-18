@@ -1,0 +1,12 @@
+# translations/messages.en.yaml
+home:
+  greeting: "Hi, %user%!"
+login:
+  already_logged_in: "You are logged in as %user%"
+  email: "Email"
+  heading: "Please sign in"
+  logout: "Logout"
+  password: "Password"
+  remember_me: "Remember me"
+  submit: "Sign in"
+  title: "Log in"

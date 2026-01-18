@@ -1,0 +1,13 @@
+# translations/messages.es.yaml
+home:
+  greeting: "Buenas, %user%!"
+
+login:
+  already_logged_in: "Has iniciado sesión como %user%"
+  email: "Correo electrónico"
+  heading: "Inicia sesión"
+  logout: "Cerrar sesión"
+  password: "Contraseña"
+  remember_me: "Recuérdame"
+  submit: "Entrar"
+  title: "Iniciar sesión"
