@@ -1,3 +1,11 @@
+# config/routes.yaml
+
+# Ruta de ejemplo para la página de inicio
 #index:
-#    path: /
-#    controller: App\Controller\DefaultController::index
+#  path: /
+#  controller: App\Controller\DefaultController::index
+
+# Escaneo automático de todos los controllers con #[Route(...)]
+controllers:
+  resource: '../src/Controller/'
+  type: annotation
