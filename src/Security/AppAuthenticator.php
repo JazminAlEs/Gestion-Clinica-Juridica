@@ -15,6 +15,7 @@ use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Credentials\PasswordCredentials;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class AppAuthenticator extends AbstractLoginFormAuthenticator
 {
@@ -22,7 +23,7 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
 
     public const LOGIN_ROUTE = 'app_login';
 
-    public function __construct(private UrlGeneratorInterface $urlGenerator)
+    public function __construct(private UrlGeneratorInterface $urlGenerator, private TranslatorInterface $translator)
     {
     }
 
@@ -44,12 +45,28 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
 
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
-        if ($targetPath = $this->getTargetPath($request->getSession(), $firewallName)) {
-            return new RedirectResponse($targetPath);
+        $user = $token->getUser();
+
+        $roleRoutes = [
+            'ROLE_ADMIN' => 'app_home_admin',
+            'ROLE_STUDENT' => 'app_home_student',
+            'ROLE_COLLABORATOR_PROFESSOR' => 'app_home_professor',
+            'ROLE_COLLABORATOR_ORGANIZATION' => 'app_home_organization',
+            'ROLE_BENEFICIARY' => 'app_home_beneficiary',
+        ];
+
+        foreach ($roleRoutes as $role => $route) {
+            if (in_array($role, $user->getRoles())) {
+                return new RedirectResponse($this->urlGenerator->generate($route));
+            }
         }
 
-        // For example:
-        return new RedirectResponse($this->urlGenerator->generate('app_home'));
+        // Usuario sin rol reconocido
+        $request->getSession()->getFlashBag()->add(
+            'error',
+            $this->translator->trans('login.no_role_error', [], 'security')
+        );
+        return new RedirectResponse($this->urlGenerator->generate('app_logout'));
         //throw new \Exception('provide a valid redirect inside '.__FILE__);
     }
 

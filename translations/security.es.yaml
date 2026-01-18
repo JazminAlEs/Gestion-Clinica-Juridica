@@ -1,0 +1,3 @@
+login:
+  no_role_error: "No tienes permisos para acceder. Contacta con el administrador."
+  invalid_credentials: "Correo o contraseña incorrectos."

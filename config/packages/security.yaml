@@ -38,7 +38,34 @@ security:
   # Easy way to control access for large sections of your site
   # Note: Only the *first* access control that matches will be used
   access_control:
-    - { path: ^/home, roles: ROLE_USER }
+    - { path: ^/login, roles: PUBLIC_ACCESS }
+    - { path: ^/logout, roles: PUBLIC_ACCESS }
+    - { path: ^/home/admin, roles: ROLE_ADMIN }
+    - { path: ^/home/student, roles: ROLE_STUDENT }
+    - { path: ^/home/professor, roles: ROLE_COLLABORATOR_PROFESSOR }
+    - { path: ^/home/organization, roles: ROLE_COLLABORATOR_ORGANIZATION }
+    - { path: ^/home/beneficiary, roles: ROLE_BENEFICIARY }
+    - { path: ^/, roles: ROLE_USER }
+
+  role_hierarchy:
+    ROLE_ADMIN:
+      - ROLE_COLLABORATOR_PROFESSOR
+      - ROLE_COLLABORATOR_ORGANIZATION
+      - ROLE_STUDENT
+      - ROLE_BENEFICIARY
+      - ROLE_USER
+
+    ROLE_COLLABORATOR_PROFESSOR:
+      - ROLE_USER
+
+    ROLE_COLLABORATOR_ORGANIZATION:
+      - ROLE_USER
+
+    ROLE_STUDENT:
+      - ROLE_USER
+
+    ROLE_BENEFICIARY:
+      - ROLE_USER
 
 when@test:
   security:

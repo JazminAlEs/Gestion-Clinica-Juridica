@@ -1,6 +1,14 @@
 # translations/messages.en.yaml
 home:
-  greeting: "Hi, %user%!"
+  admin_title: "Administrator Dashboard"
+  beneficiary_title: "Beneficiary Dashboard"
+  info_text: "This is the main page of your dashboard."
+  organization_title: "Organization Dashboard"
+  professor_title: "Professor Dashboard"
+  student_title: "Student Dashboard"
+  title: "Home"
+  welcome: "Hello, %user%!"
+
 login:
   already_logged_in: "You are logged in as %user%"
   email: "Email"
