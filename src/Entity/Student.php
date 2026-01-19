@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Entity;
+
+use App\Entity\Traits\ActivableTrait;
+use App\Entity\Traits\ContactableTrait;
+use App\Entity\Traits\FileableTrait;
+use App\Entity\Traits\NameableTrait;
+use App\Entity\Traits\NotesTrait;
+use App\Entity\Traits\TimestampableTrait;
+use App\Repository\StudentRepository;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: StudentRepository::class)]
+class Student
+{
+    use NameableTrait;
+    use ActivableTrait;
+    use ContactableTrait;
+    use NotesTrait;
+    use TimestampableTrait;
+    use FileableTrait;
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $user = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $degree = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?User $tutor = null;
+
+    #[ORM\Column(type: 'date_immutable', nullable: true)]
+    private ?\DateTimeImmutable $internshipStart = null;
+
+    #[ORM\Column(type: 'date_immutable', nullable: true)]
+    private ?\DateTimeImmutable $internshipEnd = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): static
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    public function getDegree(): ?string
+    {
+        return $this->degree;
+    }
+
+    public function setDegree(?string $degree): static
+    {
+        $this->degree = $degree;
+
+        return $this;
+    }
+
+    public function getInternshipStart(): ?\DateTimeImmutable
+    {
+        return $this->internshipStart;
+    }
+
+    public function setInternshipStart(?\DateTimeImmutable $internshipStart): static
+    {
+        $this->internshipStart = $internshipStart;
+
+        return $this;
+    }
+
+    public function getInternshipEnd(): ?\DateTimeImmutable
+    {
+        return $this->internshipEnd;
+    }
+
+    public function setInternshipEnd(?\DateTimeImmutable $internshipEnd): static
+    {
+        $this->internshipEnd = $internshipEnd;
+
+        return $this;
+    }
+
+    public function getTutor(): ?User
+    {
+        return $this->tutor;
+    }
+
+    public function setTutor(?User $tutor): void
+    {
+        $this->tutor = $tutor;
+    }
+}
