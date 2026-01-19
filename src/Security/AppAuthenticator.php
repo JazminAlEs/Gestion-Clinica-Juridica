@@ -2,6 +2,7 @@
 
 namespace App\Security;
 
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -22,7 +23,7 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
 
     public const LOGIN_ROUTE = 'app_login';
 
-    public function __construct(private UrlGeneratorInterface $urlGenerator, private TranslatorInterface $translator)
+    public function __construct(private UrlGeneratorInterface $urlGenerator, private TranslatorInterface $translator, private EntityManagerInterface $entityManager)
     {
     }
 
@@ -46,11 +47,7 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
     {
         $user = $token->getUser();
 
-        if (in_array('ROLE_ADMIN', $user->getRoles())) {
-            return new RedirectResponse($this->urlGenerator->generate('app_home_admin'));
-        }
-
-        // usuario normal con ROLE_USER → redirige a home general
+        // Redirige siempre al home genérico
         return new RedirectResponse($this->urlGenerator->generate('app_home'));
     }
 

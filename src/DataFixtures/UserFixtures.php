@@ -18,12 +18,13 @@ class UserFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
+        $now = new \DateTimeImmutable();
+
         // ADMIN
         $admin = new User();
         $admin->setEmail('admin@example.com');
-        $admin->setRoles(['ROLE_ADMIN']); // solo ROLE_ADMIN
-        $admin->setType('admin');         // tipo admin
-        $admin->setIsActive(true);
+        $admin->setRoles(['ROLE_ADMIN']);
+        $admin->setType('admin');
         $admin->setPassword($this->passwordHasher->hashPassword($admin, '1234'));
         $manager->persist($admin);
 
@@ -32,7 +33,6 @@ class UserFixtures extends Fixture
         $student->setEmail('student@example.com');
         $student->setRoles(['ROLE_USER']);
         $student->setType('student');
-        $student->setIsActive(true);
         $student->setPassword($this->passwordHasher->hashPassword($student, '1234'));
         $manager->persist($student);
 
@@ -41,7 +41,6 @@ class UserFixtures extends Fixture
         $professor->setEmail('professor@example.com');
         $professor->setRoles(['ROLE_USER']);
         $professor->setType('professor');
-        $professor->setIsActive(true);
         $professor->setPassword($this->passwordHasher->hashPassword($professor, '1234'));
         $manager->persist($professor);
 
@@ -50,7 +49,6 @@ class UserFixtures extends Fixture
         $organization->setEmail('organization@example.com');
         $organization->setRoles(['ROLE_USER']);
         $organization->setType('organization');
-        $organization->setIsActive(true);
         $organization->setPassword($this->passwordHasher->hashPassword($organization, '1234'));
         $manager->persist($organization);
 
@@ -59,7 +57,6 @@ class UserFixtures extends Fixture
         $beneficiary->setEmail('beneficiary@example.com');
         $beneficiary->setRoles(['ROLE_USER']);
         $beneficiary->setType('beneficiary');
-        $beneficiary->setIsActive(true);
         $beneficiary->setPassword($this->passwordHasher->hashPassword($beneficiary, '1234'));
         $manager->persist($beneficiary);
 
