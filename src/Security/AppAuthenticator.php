@@ -2,9 +2,9 @@
 
 namespace App\Security;
 
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Security;
@@ -23,7 +23,7 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
 
     public const LOGIN_ROUTE = 'app_login';
 
-    public function __construct(private UrlGeneratorInterface $urlGenerator, private TranslatorInterface $translator)
+    public function __construct(private UrlGeneratorInterface $urlGenerator, private TranslatorInterface $translator, private EntityManagerInterface $entityManager)
     {
     }
 
@@ -43,31 +43,12 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
         );
     }
 
-    public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
+    public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): RedirectResponse
     {
         $user = $token->getUser();
 
-        $roleRoutes = [
-            'ROLE_ADMIN' => 'app_home_admin',
-            'ROLE_STUDENT' => 'app_home_student',
-            'ROLE_COLLABORATOR_PROFESSOR' => 'app_home_professor',
-            'ROLE_COLLABORATOR_ORGANIZATION' => 'app_home_organization',
-            'ROLE_BENEFICIARY' => 'app_home_beneficiary',
-        ];
-
-        foreach ($roleRoutes as $role => $route) {
-            if (in_array($role, $user->getRoles())) {
-                return new RedirectResponse($this->urlGenerator->generate($route));
-            }
-        }
-
-        // Usuario sin rol reconocido
-        $request->getSession()->getFlashBag()->add(
-            'error',
-            $this->translator->trans('login.no_role_error', [], 'security')
-        );
-        return new RedirectResponse($this->urlGenerator->generate('app_logout'));
-        //throw new \Exception('provide a valid redirect inside '.__FILE__);
+        // Redirige siempre al home genérico
+        return new RedirectResponse($this->urlGenerator->generate('app_home'));
     }
 
     protected function getLoginUrl(Request $request): string

@@ -9,38 +9,14 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class HomeController extends AbstractController
 {
-    #[Route('/home/admin', name: 'app_home_admin')]
-    #[IsGranted('ROLE_ADMIN')]
-    public function admin(): Response
+    #[Route('/home', name: 'app_home')]
+    #[IsGranted('ROLE_USER')]
+    public function home(): Response
     {
-        return $this->render('home/admin.html.twig');
-    }
+        $user = $this->getUser();
 
-    #[Route('/home/student', name: 'app_home_student')]
-    #[IsGranted('ROLE_STUDENT')]
-    public function student(): Response
-    {
-        return $this->render('home/student.html.twig');
-    }
-
-    #[Route('/home/professor', name: 'app_home_professor')]
-    #[IsGranted('ROLE_COLLABORATOR_PROFESSOR')]
-    public function professor(): Response
-    {
-        return $this->render('home/professor.html.twig');
-    }
-
-    #[Route('/home/organization', name: 'app_home_organization')]
-    #[IsGranted('ROLE_COLLABORATOR_ORGANIZATION')]
-    public function organization(): Response
-    {
-        return $this->render('home/organization.html.twig');
-    }
-
-    #[Route('/home/beneficiary', name: 'app_home_beneficiary')]
-    #[IsGranted('ROLE_BENEFICIARY')]
-    public function beneficiary(): Response
-    {
-        return $this->render('home/beneficiary.html.twig');
+        return $this->render('home/home.html.twig', [
+            'userType' => $user instanceof \App\Entity\User ? $user->getType() : null,
+        ]);
     }
 }
