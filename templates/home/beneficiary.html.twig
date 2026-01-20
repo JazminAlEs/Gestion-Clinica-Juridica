@@ -1,8 +1,0 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}{{ 'home.beneficiary_title'|trans }}{% endblock %}
-
-{% block body %}
-    <h1>{{ 'home.welcome'|trans({'%user%': app.user.userIdentifier}) }} ✅</h1>
-    <p>{{ 'home.info_text'|trans }}</p>
-{% endblock %}
