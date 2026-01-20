@@ -48,7 +48,7 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
         $user = $token->getUser();
 
         // Redirige siempre al home genérico
-        return new RedirectResponse($this->urlGenerator->generate('app_home'));
+        return new RedirectResponse($this->urlGenerator->generate('home'));
     }
 
     protected function getLoginUrl(Request $request): string

@@ -2,21 +2,55 @@
 
 namespace App\Controller;
 
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use App\Entity\Beneficiary;
+use App\Entity\Department;
+use App\Entity\File;
+use App\Entity\Organization;
+use App\Entity\Professor;
+use App\Entity\Student;
+use App\Entity\User;
+use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
+use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
 
-class HomeController extends AbstractController
+#[AdminDashboard(routePath: '/home', routeName: 'home')]
+class HomeController extends AbstractDashboardController
 {
-    #[Route('/home', name: 'app_home')]
-    #[IsGranted('ROLE_USER')]
-    public function home(): Response
+    public function index(): Response
     {
-        $user = $this->getUser();
+        //return parent::index();
 
-        return $this->render('home/home.html.twig', [
-            'userType' => $user instanceof \App\Entity\User ? $user->getType() : null,
-        ]);
+        return $this->render('home/dashboard.html.twig');
+
+        // Option 3. You can render some custom template to display a proper dashboard with widgets, etc.
+        // (tip: it's easier if your template extends from @EasyAdmin/page/content.html.twig)
+        //
+        // return $this->render('some/path/my-dashboard.html.twig');
+    }
+
+    public function configureDashboard(): Dashboard
+    {
+        return Dashboard::new()
+            ->setTitle('GestionClinicaJuridica');
+    }
+
+    public function configureMenuItems(): iterable
+    {
+        yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
+
+        yield MenuItem::section('Usuarios');
+        yield MenuItem::linkToCrud('Usuarios', 'fa fa-user', User::class)->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkToCrud('Estudiantes', 'fa fa-graduation-cap', Student::class);
+        yield MenuItem::linkToCrud('Profesores', 'fa fa-chalkboard-teacher', Professor::class);
+
+        yield MenuItem::section('Organizaciones y Beneficiarios');
+        yield MenuItem::linkToCrud('Beneficiarios', 'fa fa-user-friends', Beneficiary::class);
+        yield MenuItem::linkToCrud('Organizaciones', 'fa fa-building', Organization::class);
+
+        yield MenuItem::section('Otros');
+        yield MenuItem::linkToCrud('Departamentos', 'fa fa-sitemap', Department::class);
+        yield MenuItem::linkToCrud('Expedientes', 'fa fa-file', File::class);
     }
 }
