@@ -12,6 +12,7 @@ use App\Repository\BeneficiaryRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: BeneficiaryRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class Beneficiary
 {
     use NameableTrait;
