@@ -9,6 +9,8 @@ use App\Entity\Traits\NameableTrait;
 use App\Entity\Traits\NotesTrait;
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\ProfessorRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ProfessorRepository::class)]
@@ -30,8 +32,14 @@ class Professor
     #[ORM\JoinColumn(nullable: false)]
     private ?User $user = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $department = null;
+    #[ORM\ManyToMany(targetEntity: Department::class)]
+    #[ORM\JoinTable(name: 'professor_department')]
+    private Collection $departments;
+
+    public function __construct()
+    {
+        $this->departments = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -50,15 +58,23 @@ class Professor
         return $this;
     }
 
-    public function getDepartment(): ?string
+    public function getDepartments(): Collection
     {
-        return $this->department;
+        return $this->departments;
     }
 
-    public function setDepartment(?string $department): static
+    public function addDepartment(Department $department): static
     {
-        $this->department = $department;
+        if (!$this->departments->contains($department)) {
+            $this->departments->add($department);
+        }
 
+        return $this;
+    }
+
+    public function removeDepartment(Department $department): static
+    {
+        $this->departments->removeElement($department);
         return $this;
     }
 }
