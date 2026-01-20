@@ -8,6 +8,7 @@ use App\Repository\DepartmentRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: DepartmentRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class Department
 {
     use ActivableTrait;
