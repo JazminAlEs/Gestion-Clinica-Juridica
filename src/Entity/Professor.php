@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\Traits\ActivableTrait;
 use App\Entity\Traits\ContactableTrait;
 use App\Entity\Traits\FileableTrait;
 use App\Entity\Traits\NameableTrait;
@@ -17,6 +18,7 @@ class Professor
     use ContactableTrait;
     use NotesTrait;
     use FileableTrait;
+    use ActivableTrait;
     use TimestampableTrait;
 
     #[ORM\Id]
