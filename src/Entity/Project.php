@@ -52,11 +52,15 @@ class Project
     #[ORM\ManyToMany(targetEntity: Professor::class)]
     private Collection $professors;
 
+    #[ORM\ManyToMany(targetEntity: Organization::class)]
+    private Collection $organization;
+
     public function __construct()
     {
         $this->projectType = new ArrayCollection();
         $this->students = new ArrayCollection();
         $this->professors = new ArrayCollection();
+        $this->organization = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -204,6 +208,30 @@ class Project
     public function removeProfessor(Professor $professor): static
     {
         $this->professors->removeElement($professor);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Organization>
+     */
+    public function getOrganization(): Collection
+    {
+        return $this->organization;
+    }
+
+    public function addOrganization(Organization $organization): static
+    {
+        if (!$this->organization->contains($organization)) {
+            $this->organization->add($organization);
+        }
+
+        return $this;
+    }
+
+    public function removeOrganization(Organization $organization): static
+    {
+        $this->organization->removeElement($organization);
 
         return $this;
     }

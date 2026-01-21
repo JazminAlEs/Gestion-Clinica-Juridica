@@ -5,6 +5,7 @@ namespace App\DataFixtures;
 use App\Entity\CaseStatus;
 use App\Entity\CaseType;
 use App\Entity\LegalCase;
+use App\Entity\Organization;
 use App\Entity\Professor;
 use App\Entity\Student;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -27,6 +28,7 @@ class LegalCaseFixtures extends Fixture implements DependentFixtureInterface, Fi
             ProfessorFixtures::class,
             CaseTypeFixtures::class,
             CaseStatusFixtures::class,
+            OrganizationFixtures::class,
         ];
     }
 
@@ -38,6 +40,7 @@ class LegalCaseFixtures extends Fixture implements DependentFixtureInterface, Fi
         $numStudents = 10;
         $numTypes = 7;
         $numStatuses = 7;
+        $numOrganizations = 5;
 
         for ($i = 0; $i < 30; $i++) {
             $case = new LegalCase();
@@ -55,6 +58,9 @@ class LegalCaseFixtures extends Fixture implements DependentFixtureInterface, Fi
 
             $case->setType($this->getReference('case_type_' . $typeIndex, CaseType::class));
             $case->setStatus($this->getReference('case_status_' . $statusIndex, CaseStatus::class));
+
+            $orgIndex = rand(0, $numOrganizations - 1);
+            $case->setOrganization($this->getReference('organization_' . $orgIndex, Organization::class));
 
             $manager->persist($case);
         }

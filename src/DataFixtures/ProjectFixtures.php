@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Organization;
 use App\Entity\Professor;
 use App\Entity\Project;
 use App\Entity\ProjectStatus;
@@ -27,6 +28,7 @@ class ProjectFixtures extends Fixture implements DependentFixtureInterface, Fixt
             ProjectTypeFixtures::class,
             StudentFixtures::class,
             ProfessorFixtures::class,
+            OrganizationFixtures::class,
         ];
     }
 
@@ -38,6 +40,7 @@ class ProjectFixtures extends Fixture implements DependentFixtureInterface, Fixt
         $numProfessors = 5;
         $numStatuses = 4;
         $numTypes = 5;
+        $numOrganizations = 5;
 
         for ($i = 0; $i < 20; $i++) {
             $project = new Project();
@@ -72,6 +75,12 @@ class ProjectFixtures extends Fixture implements DependentFixtureInterface, Fixt
             $professorIndexes = $faker->randomElements(range(0, $numProfessors - 1), rand(1, 2));
             foreach ($professorIndexes as $profIndex) {
                 $project->addProfessor($this->getReference('professor_' . $profIndex, Professor::class));
+            }
+
+            // Organizaciones aleatorias (1 a 3)
+            $orgIndexes = $faker->randomElements(range(0, $numOrganizations - 1), rand(1, 3));
+            foreach ($orgIndexes as $orgIndex) {
+                $project->addOrganization($this->getReference('organization_' . $orgIndex, Organization::class));
             }
 
             $manager->persist($project);
