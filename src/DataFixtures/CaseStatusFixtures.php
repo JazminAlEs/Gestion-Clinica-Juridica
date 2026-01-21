@@ -4,9 +4,10 @@ namespace App\DataFixtures;
 
 use App\Entity\CaseStatus;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
 
-class CaseStatusFixtures extends Fixture
+class CaseStatusFixtures extends Fixture implements FixtureGroupInterface
 {
     public static function getGroups(): array
     {
