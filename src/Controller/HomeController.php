@@ -3,8 +3,11 @@
 namespace App\Controller;
 
 use App\Entity\Beneficiary;
+use App\Entity\CaseStatus;
+use App\Entity\CaseType;
 use App\Entity\Department;
 use App\Entity\File;
+use App\Entity\LegalCase;
 use App\Entity\Organization;
 use App\Entity\Professor;
 use App\Entity\Student;
@@ -33,17 +36,17 @@ class HomeController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('GestionClinicaJuridica');
+            ->setTitle('CJ');
     }
 
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
 
-//        yield MenuItem::section('Casos');
-//        yield MenuItem::linkToCrud('Casos', 'fas fa-briefcase', LegalCase::class);
-//        yield MenuItem::linkToCrud('Tipos de Caso', 'fas fa-list', CaseType::class);
-//        yield MenuItem::linkToCrud('Estados de Caso', 'fas fa-flag', CaseStatus::class);
+        yield MenuItem::section('Casos');
+        yield MenuItem::linkToCrud('Casos', 'fas fa-briefcase', LegalCase::class);
+        yield MenuItem::linkToCrud('Tipos de Caso', 'fas fa-list', CaseType::class);
+        yield MenuItem::linkToCrud('Estados de Caso', 'fas fa-flag', CaseStatus::class);
 
         yield MenuItem::section('Organizaciones y Beneficiarios');
         yield MenuItem::linkToCrud('Beneficiarios', 'fa fa-user-friends', Beneficiary::class);
@@ -53,7 +56,7 @@ class HomeController extends AbstractDashboardController
         yield MenuItem::linkToCrud('Departamentos', 'fa fa-sitemap', Department::class);
         yield MenuItem::linkToCrud('Expedientes', 'fa fa-file', File::class);
 
-        yield MenuItem::section('Configuración');
+        yield MenuItem::section('Usuarios');
         yield MenuItem::linkToCrud('Usuarios', 'fa fa-user', User::class)->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToCrud('Estudiantes', 'fa fa-graduation-cap', Student::class);
         yield MenuItem::linkToCrud('Profesores', 'fa fa-chalkboard-teacher', Professor::class);
