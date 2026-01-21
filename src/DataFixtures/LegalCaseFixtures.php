@@ -8,12 +8,18 @@ use App\Entity\LegalCase;
 use App\Entity\Professor;
 use App\Entity\Student;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
 
-class LegalCaseFixtures extends Fixture implements DependentFixtureInterface
+class LegalCaseFixtures extends Fixture implements DependentFixtureInterface, FixtureGroupInterface
 {
+    public static function getGroups(): array
+    {
+        return ['case'];
+    }
+
     public function getDependencies(): array
     {
         return [

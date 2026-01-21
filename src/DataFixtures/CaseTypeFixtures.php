@@ -4,10 +4,16 @@ namespace App\DataFixtures;
 
 use App\Entity\CaseType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
 
-class CaseTypeFixtures extends Fixture
+class CaseTypeFixtures extends Fixture implements FixtureGroupInterface
 {
+    public static function getGroups(): array
+    {
+        return ['case'];
+    }
+
     public const CASE_TYPE_REFERENCE = 'case_type_';
 
     public function load(ObjectManager $manager): void
