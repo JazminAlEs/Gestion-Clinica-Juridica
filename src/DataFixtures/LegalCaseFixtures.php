@@ -14,6 +14,11 @@ use Faker\Factory;
 
 class LegalCaseFixtures extends Fixture implements DependentFixtureInterface
 {
+    public static function getGroups(): array
+    {
+        return ['case'];
+    }
+
     public function getDependencies(): array
     {
         return [

@@ -8,6 +8,11 @@ use Doctrine\Persistence\ObjectManager;
 
 class CaseTypeFixtures extends Fixture
 {
+    public static function getGroups(): array
+    {
+        return ['case'];
+    }
+
     public const CASE_TYPE_REFERENCE = 'case_type_';
 
     public function load(ObjectManager $manager): void

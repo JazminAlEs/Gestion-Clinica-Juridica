@@ -8,6 +8,11 @@ use Doctrine\Persistence\ObjectManager;
 
 class CaseStatusFixtures extends Fixture
 {
+    public static function getGroups(): array
+    {
+        return ['case'];
+    }
+
     public const CASE_STATUS_REFERENCE = 'case_status_';
 
     public function load(ObjectManager $manager): void
