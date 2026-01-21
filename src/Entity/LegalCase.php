@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\Traits\FileableTrait;
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\LegalCaseRepository;
 use Doctrine\ORM\Mapping as ORM;
@@ -10,6 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\HasLifecycleCallbacks]
 class LegalCase
 {
+    use FileableTrait;
     use TimestampableTrait;
 
     #[ORM\Id]
@@ -36,6 +38,10 @@ class LegalCase
 
     #[ORM\ManyToOne]
     private ?CaseStatus $status = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?Organization $organization = null;
 
     public function getId(): ?int
     {
@@ -110,6 +116,18 @@ class LegalCase
     public function setStatus(?CaseStatus $status): static
     {
         $this->status = $status;
+
+        return $this;
+    }
+
+    public function getOrganization(): ?Organization
+    {
+        return $this->organization;
+    }
+
+    public function setOrganization(?Organization $organization): static
+    {
+        $this->organization = $organization;
 
         return $this;
     }
