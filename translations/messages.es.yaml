@@ -1,4 +1,10 @@
 # translations/messages.es.yaml
+common:
+  created_at: Creado el
+  updated_at: Actualizado el
+  created_by: Creado por
+  updated_by: Actualizado por
+
 home:
   admin_title: "Panel de Administrador"
   beneficiary_title: "Panel de Beneficiario"
@@ -9,7 +15,6 @@ home:
   title: "Inicio"
   welcome: "¡Buenas, %user%!"
 
-
 login:
   already_logged_in: "Has iniciado sesión como %user%"
   email: "Correo electrónico"
@@ -19,3 +24,21 @@ login:
   remember_me: "Recuérdame"
   submit: "Entrar"
   title: "Iniciar sesión"
+
+user:
+  active: Activo
+  email: Email
+  password: Contraseña
+  plural: Usuarios
+  roles: Roles
+  singular: Usuario
+  type: Tipo de usuario
+  type_labels:
+    admin: Administrador
+    student: Estudiante
+    collaborator: Colaborador
+    organization: Organización
+    beneficiary: Beneficiario
+
+
+

@@ -15,6 +15,7 @@ use App\Entity\ProjectStatus;
 use App\Entity\ProjectType;
 use App\Entity\Student;
 use App\Entity\User;
+use App\Entity\UserType;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -69,5 +70,6 @@ class HomeController extends AbstractDashboardController
         yield MenuItem::linkToCrud('Usuarios', 'fa fa-user', User::class)->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToCrud('Estudiantes', 'fa fa-graduation-cap', Student::class);
         yield MenuItem::linkToCrud('Profesores', 'fa fa-chalkboard-teacher', Professor::class);
+        yield MenuItem::linkToCrud('Tipos de Usuarios', 'fa fa-graduation-cap', UserType::class);
     }
 }

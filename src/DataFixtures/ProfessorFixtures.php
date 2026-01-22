@@ -5,6 +5,7 @@ namespace App\DataFixtures;
 use App\Entity\Department;
 use App\Entity\Professor;
 use App\Entity\User;
+use App\Entity\UserType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
@@ -33,7 +34,7 @@ class ProfessorFixtures extends Fixture implements DependentFixtureInterface
             // Crear usuario
             $user = new User();
             $user->setEmail('prof' . $i . '@example.com');
-            $user->setType('professor');
+            $user->setType($this->getReference(UserTypeFixtures::PROFESSOR, UserType::class));
             $user->setRoles(['ROLE_PROFESSOR']);
             $user->setPassword($this->passwordHasher->hashPassword($user, '123456'));
             $user->setActive(true);

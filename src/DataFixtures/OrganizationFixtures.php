@@ -4,11 +4,13 @@ namespace App\DataFixtures;
 
 use App\Entity\Organization;
 use App\Entity\User;
+use App\Entity\UserType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-class OrganizationFixtures extends Fixture
+class OrganizationFixtures extends Fixture implements DependentFixtureInterface
 {
     private UserPasswordHasherInterface $passwordHasher;
 
@@ -34,7 +36,7 @@ class OrganizationFixtures extends Fixture
             // Crear el usuario de la organización
             $user = new User();
             $user->setEmail('org' . $index . '@example.com');
-            $user->setType('organization');
+            $user->setType($this->getReference(UserTypeFixtures::ORGANIZATION, UserType::class));
             $user->setRoles(['ROLE_ORGANIZATION']);
             $user->setPassword($this->passwordHasher->hashPassword($user, '123456'));
             $user->setActive(true);
@@ -53,5 +55,12 @@ class OrganizationFixtures extends Fixture
         }
 
         $manager->flush();
+    }
+
+    public function getDependencies(): array
+    {
+        return [
+            UserTypeFixtures::class,
+        ];
     }
 }
