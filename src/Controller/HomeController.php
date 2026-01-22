@@ -40,36 +40,51 @@ class HomeController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('CJ');
+            ->setTitle('CJ')
+            ->setTranslationDomain('messages');
     }
 
     public function configureMenuItems(): iterable
     {
-        yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
+        // Dashboard
+        yield MenuItem::linkToDashboard('menu.dashboard', 'fa fa-home');
 
-        yield MenuItem::section('Casos');
-        yield MenuItem::linkToCrud('Casos', 'fas fa-briefcase', LegalCase::class);
-        yield MenuItem::linkToCrud('Tipos de Caso', 'fas fa-list', CaseType::class);
-        yield MenuItem::linkToCrud('Estados de Caso', 'fas fa-flag', CaseStatus::class);
+        // Legal cases
+        yield MenuItem::section('menu.legal_cases');
+        yield MenuItem::linkToCrud('menu.legal_cases', 'fas fa-briefcase', LegalCase::class);
+        yield MenuItem::linkToCrud('menu.case_types', 'fas fa-list', CaseType::class);
+        yield MenuItem::linkToCrud('menu.case_statuses', 'fas fa-flag', CaseStatus::class);
 
-        yield MenuItem::section('Proyectos');
-        yield MenuItem::linkToCrud('Proyectos', 'fa fa-flag', Project::class);
-        yield MenuItem::linkToCrud('Tipos de Proyecto', 'fa fa-flag', ProjectType::class);
-        yield MenuItem::linkToCrud('Estados de Proyecto', 'fa fa-flag', ProjectStatus::class);
+        // Projects
+        yield MenuItem::section('menu.projects');
+        yield MenuItem::linkToCrud('menu.projects', 'fas fa-project-diagram', Project::class);
+        yield MenuItem::linkToCrud('menu.project_types', 'fas fa-list-alt', ProjectType::class);
+        yield MenuItem::linkToCrud('menu.project_statuses', 'fas fa-flag-checkered', ProjectStatus::class);
 
+        // Collaborators
+        yield MenuItem::section('menu.collaborators');
+        yield MenuItem::linkToCrud('menu.beneficiaries', 'fas fa-user-friends', Beneficiary::class);
+        yield MenuItem::linkToCrud('menu.professors', 'fas fa-chalkboard-teacher', Professor::class);
+        yield MenuItem::linkToCrud('menu.organizations', 'fas fa-building', Organization::class);
 
-        yield MenuItem::section('Organizaciones y Beneficiarios');
-        yield MenuItem::linkToCrud('Beneficiarios', 'fa fa-user-friends', Beneficiary::class);
-        yield MenuItem::linkToCrud('Organizaciones', 'fa fa-building', Organization::class);
+        // Others
+        yield MenuItem::section('menu.others');
+        yield MenuItem::linkToCrud('menu.departments', 'fas fa-sitemap', Department::class);
+        yield MenuItem::linkToCrud('menu.files', 'fas fa-file', File::class);
 
-        yield MenuItem::section('Otros');
-        yield MenuItem::linkToCrud('Departamentos', 'fa fa-sitemap', Department::class);
-        yield MenuItem::linkToCrud('Expedientes', 'fa fa-file', File::class);
+        // Users
+        yield MenuItem::section('menu.users');
+        yield MenuItem::linkToCrud('menu.users', 'fas fa-user', User::class)->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkToCrud('menu.students', 'fas fa-graduation-cap', Student::class);
+        yield MenuItem::linkToCrud('menu.professors', 'fas fa-chalkboard-teacher', Professor::class);
+        yield MenuItem::linkToCrud('menu.user_types', 'fas fa-user-tag', UserType::class);
 
-        yield MenuItem::section('Usuarios');
-        yield MenuItem::linkToCrud('Usuarios', 'fa fa-user', User::class)->setPermission('ROLE_ADMIN');
-        yield MenuItem::linkToCrud('Estudiantes', 'fa fa-graduation-cap', Student::class);
-        yield MenuItem::linkToCrud('Profesores', 'fa fa-chalkboard-teacher', Professor::class);
-        yield MenuItem::linkToCrud('Tipos de Usuarios', 'fa fa-graduation-cap', UserType::class);
+        // Configuration
+        yield MenuItem::section('menu.configuration');
+        yield MenuItem::linkToRoute(
+            'menu.language',
+            'fas fa-language',
+            'change_language'
+        );
     }
 }

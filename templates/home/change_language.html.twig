@@ -1,0 +1,33 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}
+    {{ 'menu.language'|trans }}
+{% endblock %}
+
+{% block main %}
+    <div class="card p-4" style="max-width: 400px;">
+        {{ form_start(form) }}
+
+        <div class="mb-3">
+            <div class="d-flex flex-column gap-2">
+                {% for child in form.locale %}
+                    <div class="form-check">
+                        {{ form_widget(child, { attr: { class: 'form-check-input' } }) }}
+                        <label class="form-check-label" for="{{ child.vars.id }}">
+                            {{ child.vars.label }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {{ form_errors(form.locale) }}
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">
+            <i class="fa fa-save"></i> {{ 'action.save'|trans }}
+        </button>
+
+        {{ form_widget(form._token) }}
+        {{ form_end(form, {'render_rest': false}) }}
+    </div>
+{% endblock %}
