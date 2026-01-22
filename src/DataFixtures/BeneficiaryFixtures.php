@@ -5,12 +5,14 @@ namespace App\DataFixtures;
 use App\Entity\Beneficiary;
 use App\Entity\Organization;
 use App\Entity\User;
+use App\Entity\UserType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-class BeneficiaryFixtures extends Fixture
+class BeneficiaryFixtures extends Fixture implements DependentFixtureInterface
 {
     private UserPasswordHasherInterface $passwordHasher;
 
@@ -34,7 +36,7 @@ class BeneficiaryFixtures extends Fixture
             // Crear usuario del beneficiario
             $user = new User();
             $user->setEmail('beneficiary' . $i . '@example.com');
-            $user->setType('beneficiary');
+            $user->setType($this->getReference(UserTypeFixtures::BENEFICIARY, UserType::class));
             $user->setRoles(['ROLE_BENEFICIARY']);
             $user->setPassword($this->passwordHasher->hashPassword($user, '123456'));
             $user->setActive(true);
@@ -62,5 +64,12 @@ class BeneficiaryFixtures extends Fixture
         }
 
         $manager->flush();
+    }
+
+    public function getDependencies(): array
+    {
+        return [
+            UserTypeFixtures::class,
+        ];
     }
 }

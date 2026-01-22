@@ -1,4 +1,10 @@
 # translations/messages.en.yaml
+common:
+  created_at: Created at
+  updated_at: Updated at
+  created_by: Created by
+  updated_by: Updated by
+
 home:
   admin_title: "Administrator Dashboard"
   beneficiary_title: "Beneficiary Dashboard"
@@ -18,3 +24,20 @@ login:
   remember_me: "Remember me"
   submit: "Sign in"
   title: "Log in"
+
+user:
+  active: Active
+  email: Email
+  password: Password
+  plural: Users
+  roles: Roles
+  singular: User
+  type: User type
+  type_labels:
+    admin: Admin
+    student: Student
+    collaborator: Collaborator
+    organization: Organization
+    beneficiary: Beneficiary
+
+

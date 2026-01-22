@@ -5,6 +5,7 @@ namespace App\DataFixtures;
 use App\Entity\Professor;
 use App\Entity\Student;
 use App\Entity\User;
+use App\Entity\UserType;
 use DateTimeImmutable;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
@@ -38,7 +39,7 @@ class StudentFixtures extends Fixture implements DependentFixtureInterface
         for ($i = 0; $i < 15; $i++) {
             $user = new User();
             $user->setEmail($faker->unique()->safeEmail);
-            $user->setType('student');
+            $user->setType($this->getReference(UserTypeFixtures::STUDENT, UserType::class));
             $user->setRoles(['ROLE_STUDENT']);
             $user->setPassword($this->passwordHasher->hashPassword($user, '123456'));
             $user->setActive(true);
