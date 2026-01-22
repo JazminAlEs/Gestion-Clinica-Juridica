@@ -36,12 +36,14 @@ class UserCrudController extends AbstractCrudController
     {
         return $crud
             ->setEntityLabelInSingular('user.singular')
-            ->setEntityLabelInPlural('user.plural');
+            ->setEntityLabelInPlural('user.plural')
+            ->setDefaultSort(['id' => 'DESC']);
     }
 
     public function configureActions(Actions $actions): Actions
     {
         return $actions
+            ->add(Crud::PAGE_INDEX, Action::DETAIL)
             ->disable(Action::DELETE, Action::BATCH_DELETE);
     }
 
@@ -148,6 +150,34 @@ class UserCrudController extends AbstractCrudController
                 TextField::new('updatedBy')
                     ->setLabel('common.updated_by')
                     ->setDisabled(true),
+            ];
+        }
+
+        //SHOW
+        if ($pageName === Crud::PAGE_DETAIL) {
+            return [
+                IdField::new('id')->setLabel('ID'),
+                TextField::new('email')->setLabel('user.email'),
+
+                AssociationField::new('type')
+                    ->setLabel('user.type')
+                    ->setCrudController(UserTypeCrudController::class),
+
+                ArrayField::new('roles')->setLabel('user.roles'),
+
+                BooleanField::new('active')->setLabel('user.active'),
+
+                DateTimeField::new('createdAt')
+                    ->setLabel('common.created_at'),
+
+                DateTimeField::new('updatedAt')
+                    ->setLabel('common.updated_at'),
+
+                TextField::new('createdBy')
+                    ->setLabel('common.created_by'),
+
+                TextField::new('updatedBy')
+                    ->setLabel('common.updated_by'),
             ];
         }
 
