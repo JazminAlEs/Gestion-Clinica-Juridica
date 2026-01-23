@@ -106,4 +106,17 @@ class Student
     {
         $this->tutor = $tutor;
     }
+
+    public function getFullName(): string
+    {
+        $first = $this->firstName ?? '';
+        $last = $this->lastName ?? '';
+        $fullName = trim("$first $last");
+        return $fullName !== '' ? $fullName : 'student.default_name';
+    }
+
+    public function __toString(): string
+    {
+        return $this->getFullName();
+    }
 }

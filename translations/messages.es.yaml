@@ -1,5 +1,20 @@
 # translations/messages.es.yaml
+
+case_status:
+  name: Nombre
+  plural: Estados de Casos
+  slug: Slug
+  singular: Estado de Caso
+
+case_type:
+  description: Descripción
+  name: Nombre
+  plural: Tipos de Casos
+  singular: Caso
+  slug: Slug
+
 common:
+  active: Activo
   audit: Registro
   basic_data: Datos Básicos
   created_at: Creado el
@@ -8,6 +23,7 @@ common:
   id: ID
   registry: Registro
   security: Seguridad
+  state: Estado
   timestamps: Registro Fechas
   updated_at: Actualizado el
   updated_by: Actualizado por
@@ -21,6 +37,20 @@ home:
   student_title: "Panel de Estudiante"
   title: "Inicio"
   welcome: "¡Buenas, %user%!"
+
+legal_case:
+  assignedProfessor: Profesor asignado
+  assignedStudent: Alumno asignado
+  description: Descripción
+  organization: Organización
+  plural: Casos
+  professor: Profesor
+  relationships: Relaciones
+  singular: Caso
+  status: Estado
+  student: Estudiante
+  title: Título
+  type: Tipo de caso
 
 login:
   already_logged_in: "Has iniciado sesión como %user%"
@@ -52,6 +82,9 @@ menu:
   others: "Otros"
   user_types: "Tipos de usuario"
   users: "Usuarios"
+
+student:
+  default_name: Alumno
 
 user:
   active: Activo
