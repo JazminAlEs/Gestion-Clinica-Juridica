@@ -1,5 +1,14 @@
 # translations/messages.es.yaml
+
+case_type:
+  description: Descripción
+  name: Nombre
+  plural: Tipos de Casos
+  singular: Caso
+  slug: Slug
+
 common:
+  active: Activo
   audit: Registro
   basic_data: Datos Básicos
   created_at: Creado el
@@ -8,6 +17,7 @@ common:
   id: ID
   registry: Registro
   security: Seguridad
+  state: Estado
   timestamps: Registro Fechas
   updated_at: Actualizado el
   updated_by: Actualizado por

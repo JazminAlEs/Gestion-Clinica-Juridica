@@ -1,5 +1,13 @@
 # translations/messages.en.yaml
+
+case_type:
+  name: Name
+  plural: Types of Cases
+  singular: Case
+  slug: Slug
+
 common:
+  active: Activo
   audit: Registry
   basic_data: Basic Data
   created_at: Created at
