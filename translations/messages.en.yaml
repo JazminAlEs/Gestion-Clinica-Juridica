@@ -1,8 +1,15 @@
 # translations/messages.en.yaml
 common:
+  audit: Registry
+  basic_data: Basic Data
   created_at: Created at
-  updated_at: Updated at
   created_by: Created by
+  general: General
+  id: ID
+  registry: Registro
+  security: Security
+  timestamps: Registro
+  updated_at: Updated at
   updated_by: Updated by
 
 home:
