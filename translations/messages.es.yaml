@@ -1,5 +1,11 @@
 # translations/messages.es.yaml
 
+case_status:
+  name: Nombre
+  plural: Estados de Casos
+  slug: Slug
+  singular: Estado de Caso
+
 case_type:
   description: Descripción
   name: Nombre
