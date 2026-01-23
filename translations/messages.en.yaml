@@ -25,6 +25,27 @@ login:
   submit: "Sign in"
   title: "Log in"
 
+menu:
+  beneficiaries: "Beneficiaries"
+  case_statuses: "Case statuses"
+  case_types: "Case types"
+  collaborators: "Collaborators"
+  configuration: "Settings"
+  dashboard: "Dashboard"
+  departments: "Departments"
+  files: "Files"
+  language: "Language"
+  legal_cases: "Legal cases"
+  organizations: "Organizations"
+  professors: "Professors"
+  projects: "Projects"
+  project_statuses: "Project statuses"
+  project_types: "Project types"
+  students: "Students"
+  others: "Others"
+  user_types: "User types"
+  users: "Users"
+
 user:
   active: Active
   email: Email

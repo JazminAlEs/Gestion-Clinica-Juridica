@@ -28,3 +28,7 @@ services:
       $tokenStorage: '@security.token_storage'
     tags:
       - { name: 'doctrine.event_subscriber' }
+
+  App\EventSubscriber\LocaleSubscriber:
+    tags:
+      - { name: kernel.event_subscriber }

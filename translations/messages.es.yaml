@@ -25,6 +25,27 @@ login:
   submit: "Entrar"
   title: "Iniciar sesión"
 
+menu:
+  beneficiaries: "Beneficiarios"
+  case_statuses: "Estados de caso"
+  case_types: "Tipos de caso"
+  collaborators: "Colaboradores"
+  configuration: "Configuración"
+  dashboard: "Inicio"
+  departments: "Departamentos"
+  files: "Archivos"
+  language: "Idioma"
+  legal_cases: "Casos"
+  organizations: "Organizaciones"
+  professors: "Profesores"
+  projects: "Proyectos"
+  project_statuses: "Estados de proyecto"
+  project_types: "Tipos de proyecto"
+  students: "Alumnos"
+  others: "Otros"
+  user_types: "Tipos de usuario"
+  users: "Usuarios"
+
 user:
   active: Activo
   email: Email
