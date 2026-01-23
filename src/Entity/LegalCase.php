@@ -72,6 +72,11 @@ class LegalCase
         return $this;
     }
 
+    public function getDescriptionPlain(): ?string
+    {
+        return strip_tags($this->description);
+    }
+
     public function getAssignedStudent(): ?Student
     {
         return $this->assignedStudent;

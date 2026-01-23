@@ -78,4 +78,17 @@ class Professor
         $this->departments->removeElement($department);
         return $this;
     }
+
+    public function getFullName(): string
+    {
+        $first = $this->firstName ?? '';
+        $last = $this->lastName ?? '';
+        $fullName = trim("$first $last");
+        return $fullName !== '' ? $fullName : 'Professor';
+    }
+
+    public function __toString(): string
+    {
+        return $this->getFullName();
+    }
 }

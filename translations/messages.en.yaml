@@ -22,6 +22,20 @@ home:
   title: "Home"
   welcome: "Hello, %user%!"
 
+legal_case:
+  assignedProfessor: Assigned professor
+  assignedStudent: Assigned student
+  description: Description
+  organization: Organization
+  plural: Cases
+  professor: Professor
+  relationships: Relationships
+  singular: Case
+  status: Status
+  student: Student
+  title: Title
+  type: Case type
+
 login:
   already_logged_in: "You are logged in as %user%"
   email: "Email"
@@ -52,6 +66,9 @@ menu:
   others: "Others"
   user_types: "User types"
   users: "Users"
+
+student:
+  default_name: Student
 
 user:
   active: Active
