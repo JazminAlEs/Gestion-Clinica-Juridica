@@ -2,32 +2,43 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\File;
 use App\Entity\Organization;
 use App\Entity\Professor;
 use App\Entity\Project;
 use App\Entity\ProjectType;
-use App\Form\Type\FileUploadType;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\CollectionField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
 use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
+use Symfony\Component\Form\Extension\Core\Type\FileType as SymfonyFileType;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\String\Slugger\SluggerInterface;
 
 class ProjectCrudController extends AbstractCrudController
 {
     private AdminUrlGenerator $adminUrlGenerator;
+    private string $uploadsDirectory;
+    private SluggerInterface $slugger;
 
-    public function __construct(AdminUrlGenerator $adminUrlGenerator)
+    public function __construct(
+        AdminUrlGenerator $adminUrlGenerator,
+        string            $uploadsDirectory,
+        SluggerInterface  $slugger
+    )
     {
         $this->adminUrlGenerator = $adminUrlGenerator;
+        $this->uploadsDirectory = $uploadsDirectory;
+        $this->slugger = $slugger;
     }
 
     public static function getEntityFqcn(): string
@@ -137,13 +148,18 @@ class ProjectCrudController extends AbstractCrudController
             TextField::new('updatedBy')->setLabel('common.updated_by')->setDisabled(true),
 
             FormField::addTab('common.files'),
-            FormField::addPanel('common.files')->setColumns(6),
-            CollectionField::new('files')
-                ->setLabel('project.files')
-                ->setEntryType(FileUploadType::class)
-                ->allowAdd()
-                ->allowDelete()
-                ->setFormTypeOption('by_reference', false)
+            FormField::addPanel('common.files')->setColumns(12),
+            Field::new('uploadedFiles', 'project.files')
+                ->setFormType(SymfonyFileType::class)
+                ->setFormTypeOptions([
+                    'mapped' => false,
+                    'required' => false,
+                    'multiple' => true,
+                    'attr' => [
+                        'accept' => '.pdf,.png,.jpg,.jpeg,.doc,.docx'
+                    ],
+                ])
+                ->setHelp('Selecciona uno o varios archivos (máx. 10MB cada uno)'),
         ];
     }
 
@@ -209,10 +225,9 @@ class ProjectCrudController extends AbstractCrudController
             TextField::new('updatedBy')->setLabel('common.updated_by'),
 
             FormField::addTab('project.files'),
-
             AssociationField::new('files')
                 ->setLabel('project.files')
-                ->setTemplatePath('admin/field/files_download_list.html.twig')
+                ->setTemplatePath('file/files_download_list.html.twig')
                 ->setCustomOption('adminUrlGenerator', $this->adminUrlGenerator),
         ];
     }
@@ -235,12 +250,7 @@ class ProjectCrudController extends AbstractCrudController
             return;
         }
 
-        foreach ($entityInstance->getFiles() as $file) {
-            if ($file->getFile() === null) {
-                $entityInstance->removeFile($file);
-            }
-        }
-
+        $this->handleFileUploads($entityInstance);
         parent::persistEntity($entityManager, $entityInstance);
     }
 
@@ -251,12 +261,51 @@ class ProjectCrudController extends AbstractCrudController
             return;
         }
 
-        foreach ($entityInstance->getFiles() as $file) {
-            if ($file->getFile() === null) {
-                $entityInstance->removeFile($file);
-            }
+        $this->handleFileUploads($entityInstance);
+        parent::updateEntity($entityManager, $entityInstance);
+    }
+
+    private function handleFileUploads(Project $project): void
+    {
+        $form = $this->getContext()->getRequest()->files->get('Project');
+
+        if (!isset($form['uploadedFiles'])) {
+            return;
         }
 
-        parent::updateEntity($entityManager, $entityInstance);
+        $uploadedFiles = $form['uploadedFiles'];
+
+        if (!is_array($uploadedFiles)) {
+            $uploadedFiles = [$uploadedFiles];
+        }
+
+        foreach ($uploadedFiles as $uploadedFile) {
+            if (!$uploadedFile instanceof UploadedFile) {
+                continue;
+            }
+
+            // IMPORTANTE: Obtener toda la información ANTES de mover el archivo
+            $originalFilename = $uploadedFile->getClientOriginalName();
+            $mimeType = $uploadedFile->getMimeType(); // Obtener ANTES de mover
+            $size = $uploadedFile->getSize(); // Obtener ANTES de mover
+            $extension = $uploadedFile->guessExtension();
+
+            // Generar nombre único
+            $safeFilename = $this->slugger->slug(pathinfo($originalFilename, PATHINFO_FILENAME));
+            $newFilename = $safeFilename . '-' . uniqid() . '.' . $extension;
+
+            // Mover archivo a su destino final
+            $uploadedFile->move($this->uploadsDirectory, $newFilename);
+
+            // Crear y configurar la entidad File con la información guardada
+            $fileEntity = new File();
+            $fileEntity->setName($newFilename);
+            $fileEntity->setOriginalName($originalFilename);
+            $fileEntity->setMimeType($mimeType);
+            $fileEntity->setSize($size);
+
+            // Asociar al proyecto
+            $project->addFile($fileEntity);
+        }
     }
 }
