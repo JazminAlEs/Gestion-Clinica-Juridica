@@ -173,7 +173,19 @@ project_type:
   slug: Slug
 
 student:
+  contact: Contacto
+  contact_email: Email
   default_name: Alumno
+  degree: Grado Universitario
+  first_name: Nombre
+  internship_end: Fecha finalización de prácticas
+  internship_start: Fecha de inicio prácticas
+  last_name: Apellidos
+  phone: Teléfono
+  plural: Estudiantes
+  singular: Estudiante
+  tutor: Tutor
+  user: Usuario
 
 user:
   active: Activo
