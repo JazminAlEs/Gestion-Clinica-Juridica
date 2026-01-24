@@ -64,11 +64,11 @@ class LegalCaseCrudController extends AbstractCrudController
             AssociationField::new('type')
                 ->setLabel('legal_case.type')
                 ->setCrudController(CaseTypeCrudController::class)
-                ->setTemplatePath('admin/field/status_badge.html.twig'),
+                ->setTemplatePath('admin/field/case_type_badge.html.twig'),
             AssociationField::new('status')
                 ->setLabel('legal_case.status')
                 ->setCrudController(CaseStatusCrudController::class)
-                ->setTemplatePath('admin/field/status_badge.html.twig'),
+                ->setTemplatePath('admin/field/case_status_badge.html.twig'),
         ];
     }
 
@@ -123,8 +123,8 @@ class LegalCaseCrudController extends AbstractCrudController
             FormField::addPanel('legal_case.relationships')->setColumns(6),
             AssociationField::new('assignedStudent')->setLabel('legal_case.student')->autocomplete(),
             AssociationField::new('assignedProfessor')->setLabel('legal_case.professor')->autocomplete(),
-            AssociationField::new('type')->setLabel('legal_case.type')->setCrudController(CaseTypeCrudController::class)->setTemplatePath('admin/field/status_badge.html.twig'),
-            AssociationField::new('status')->setLabel('legal_case.status')->setCrudController(CaseStatusCrudController::class)->setTemplatePath('admin/field/status_badge.html.twig'),
+            AssociationField::new('type')->setLabel('legal_case.type')->setCrudController(CaseTypeCrudController::class)->setTemplatePath('admin/field/case_type_badge.html.twig'),
+            AssociationField::new('status')->setLabel('legal_case.status')->setCrudController(CaseStatusCrudController::class)->setTemplatePath('admin/field/case_type_badge.html.twig'),
             AssociationField::new('organization')->setLabel('legal_case.organization')->autocomplete(),
 
             FormField::addTab('common.registry'),

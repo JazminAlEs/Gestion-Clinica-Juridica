@@ -1,0 +1,9 @@
+{% if field.value is empty %}
+    <span class="text-muted">—</span>
+{% else %}
+    <ul class="mb-0 ps-3">
+        {% for item in field.value %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}

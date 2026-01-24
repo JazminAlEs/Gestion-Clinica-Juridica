@@ -19,10 +19,13 @@ common:
   basic_data: Datos Básicos
   created_at: Creado el
   created_by: Creado por
+  end_date: Fecha de Fin
   general: General
   id: ID
   registry: Registro
+  relationships: Relaciones
   security: Seguridad
+  start_date: Fecha de Inicio
   state: Estado
   timestamps: Registro Fechas
   updated_at: Actualizado el
@@ -82,6 +85,34 @@ menu:
   others: "Otros"
   user_types: "Tipos de usuario"
   users: "Usuarios"
+
+project:
+  coordinator: Coordinador
+  dates: Fechas
+  description: Descripción
+  end_date: Fecha de Fin
+  organization: Organización
+  plural: Proyectos
+  professors: Profesores
+  relationships: Relaciones
+  singular: Proyecto
+  start_date: Fecha de Inicio
+  status: Estado
+  students: Estudiantes
+  title: Título
+  type: Tipo de Proyecto
+
+project_status:
+  name: Nombre
+  plural: Estados de Proyectos
+  singular: Estado de Proyecto
+  slug: Slug
+
+project_type:
+  name: Nombre
+  plural: Tipos de Casos
+  singular: Tipo de Caso
+  slug: Slug
 
 student:
   default_name: Alumno

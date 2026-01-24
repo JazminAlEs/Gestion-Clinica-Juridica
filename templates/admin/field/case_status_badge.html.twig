@@ -1,0 +1,24 @@
+{% set colors = {
+    'sin-empezar': 'rgba(108, 117, 125, 0.85)',
+    'en-progreso': 'rgba(0, 120, 177, 0.8)',
+    'pendiente-documentacion': 'rgba(15, 83, 175, 0.8)',
+    'pendiente-respuesta': 'rgba(0, 128, 169, 0.8)',
+    'expediente-en-progreso': 'rgba(83, 0, 169, 0.8)',
+    'cerrado': 'rgba(22, 145, 0, 0.8)',
+    'archivado': 'rgba(255, 68, 33, 0.8)'
+} %}
+
+{% set related = field.value %}
+
+{% if related is not null %}
+    {% set color = colors[related.slug]|default('rgba(108,117,125,0.85)') %}
+    <span class="badge"
+          style="background-color: {{ color }}; color: #fff; font-weight: 600; padding: 0.35em 0.65em; border-radius: 0.5rem;">
+        {{ related }}
+    </span>
+{% else %}
+    <span class="badge"
+          style="background-color: rgba(108,117,125,0.3); color: #fff; font-weight: 600; padding: 0.35em 0.65em; border-radius: 0.5rem;">
+        -
+    </span>
+{% endif %}

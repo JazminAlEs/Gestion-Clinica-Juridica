@@ -1,0 +1,22 @@
+{% set colors = {
+    'sin-empezar': 'rgba(108, 117, 125, 0.85)',
+    'pospuesto': 'rgba(0, 74, 113, 0.8)',
+    'en_progreso': 'rgba(3, 126, 191, 0.8)',
+    'cerrado': 'rgba(11, 162, 3, 0.8)',
+    'archivado': 'rgba(255, 68, 33, 0.8)'
+} %}
+
+{% set related = field.value %}
+
+{% if related is not null %}
+    {% set color = colors[related.slug]|default('rgba(108,117,125,0.85)') %}
+    <span class="badge"
+          style="background-color: {{ color }}; color: #fff; font-weight: 600; padding: 0.35em 0.65em; border-radius: 0.5rem;">
+        {{ related.name }}
+    </span>
+{% else %}
+    <span class="badge"
+          style="background-color: rgba(108,117,125,0.3); color: #fff; font-weight: 600; padding: 0.35em 0.65em; border-radius: 0.5rem;">
+        -
+    </span>
+{% endif %}
