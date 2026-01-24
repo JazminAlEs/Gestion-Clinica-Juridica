@@ -1,0 +1,24 @@
+{% set colors = {
+    'extranjeria': 'rgba(4, 202, 28, 0.8)',
+    'discapacidad': 'rgba(177, 5, 199, 0.8)',
+    'prestaciones-sociales': 'rgba(8, 150, 0, 0.8)',
+    'penitenciario': 'rgba(192, 34, 0, 0.8)',
+    'familia': 'rgba(0, 174, 158, 0.8)',
+    'embargos': 'rgba(174, 0, 27, 0.8)',
+    'administrativo': 'rgba(218, 89, 109, 0.8)'
+} %}
+
+{% set related = field.value %}
+
+{% if related is not null %}
+    {% set color = colors[related.slug]|default('rgba(108,117,125,0.85)') %}
+    <span class="badge"
+          style="background-color: {{ color }}; color: #fff; font-weight: 600; padding: 0.35em 0.65em; border-radius: 0.5rem;">
+        {{ related }}
+    </span>
+{% else %}
+    <span class="badge"
+          style="background-color: rgba(108,117,125,0.3); color: #fff; font-weight: 600; padding: 0.35em 0.65em; border-radius: 0.5rem;">
+        -
+    </span>
+{% endif %}

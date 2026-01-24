@@ -1,0 +1,17 @@
+{# templates/admin/field/files_list.html.twig #}
+{% if value is not empty %}
+    <ul class="list-group">
+        {% for file in value %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <a href="{{ asset('uploads/' ~ file.name) }}" target="_blank">
+                    {{ file.originalName }}
+                </a>
+                {% if field.customOptions.allowDelete %}
+                    {{ ea_crud.renderDeleteButton(file) }}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>{{ 'file.no_files'|trans }}</p>
+{% endif %}

@@ -1,0 +1,36 @@
+{% set colors = {
+    'charlas': 'rgba(15, 191, 6, 0.8)',
+    'carceles': 'rgba(134, 2, 2, 0.8)',
+    'divulgacion': 'rgba(23, 162, 184, 0.8)',
+    'manual_guia': 'rgba(4, 152, 12, 0.8)',
+    'documentacion': 'rgba(176, 62, 185, 0.8)'
+} %}
+
+{% set relatedCollection = field.value %}
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center;">
+    {% if relatedCollection is iterable and relatedCollection|length > 0 %}
+        {% for type in relatedCollection %}
+            {% set color = colors[type.getSlug()]|default('rgba(108,117,125,0.85)') %}
+            <span class="badge"
+                  style="background-color: {{ color }};
+                          color: #fff;
+                          font-weight: 600;
+                          padding: 0.35em 0.65em;
+                          border-radius: 0.5rem;
+                          display: inline-block;">
+                {{ type.getName() }}
+            </span>
+        {% endfor %}
+    {% else %}
+        <span class="badge"
+              style="background-color: rgba(108,117,125,0.3);
+                     color: #fff;
+                     font-weight: 600;
+                     padding: 0.35em 0.65em;
+                     border-radius: 0.5rem;
+                     display: inline-block;">
+            -
+        </span>
+    {% endif %}
+</div>

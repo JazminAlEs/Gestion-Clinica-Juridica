@@ -1,0 +1,46 @@
+{# templates/file/files_download_list.html.twig #}
+{% set files = field.value %}
+
+{% if files is not empty and files|length > 0 %}
+    <div class="files-list">
+        {% for file in files %}
+            <div class="file-item mb-3 p-3 border rounded">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="file-info">
+                        <i class="fas fa-file-{% if file.mimeType starts with 'image' %}image text-primary{% elseif file.mimeType == 'application/pdf' %}pdf text-danger{% else %}alt text-secondary{% endif %} fa-2x me-3"></i>
+                        <div class="d-inline-block">
+                            <strong class="d-block">{{ file.originalName }}</strong>
+                            <small class="text-muted">
+                                {{ (file.size / 1024)|number_format(2) }} KB
+                                • {{ file.mimeType }}
+                                • {{ file.createdAt|date('d/m/Y H:i') }}
+                            </small>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        {% if file.mimeType starts with 'image' or file.mimeType == 'application/pdf' %}
+                            <a href="{{ asset('uploads/' ~ file.name) }}"
+                               target="_blank"
+                               class="btn btn-primary me-2"
+                               style="min-width: 100px;"
+                               title="{{ 'file.view'|trans }}">
+                                <i class="fas fa-eye"></i> {{ 'file.view'|trans }}
+                            </a>
+                        {% endif %}
+                        <a href="{{ asset('uploads/' ~ file.name) }}"
+                           download="{{ file.originalName }}"
+                           class="btn btn-success"
+                           style="min-width: 130px;"
+                           title="{{ 'file.download'|trans }}">
+                            <i class="fas fa-download"></i> {{ 'file.download'|trans }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info mb-0">
+        <i class="fas fa-info-circle"></i> {{ 'file.no_files'|trans }}
+    </div>
+{% endif %}

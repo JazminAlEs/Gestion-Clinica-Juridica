@@ -5,11 +5,8 @@ namespace App\Entity;
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\FileRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\HttpFoundation\File\File as SymfonyFile;
-use Symfony\Component\Validator\Constraints as Assert;
-use Vich\UploaderBundle\Mapping\Annotation as Vich;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 
-#[Vich\Uploadable]
 #[ORM\Entity(repositoryClass: FileRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 class File
@@ -36,11 +33,7 @@ class File
     #[ORM\Column(type: 'simple_array', nullable: true)]
     private ?array $dimensions = [];
 
-    /**
-     * @Vich\UploadableField(mapping="file", fileNameProperty="name", originalName="originalName", mimeType="mimeType", size="size", dimensions="dimensions")
-     */
-    #[Assert\File(mimeTypes: ['image/png', 'image/jpeg', 'application/pdf'])]
-    protected ?SymfonyFile $file = null;
+    private ?UploadedFile $file = null;
 
     public function getId(): ?int
     {
@@ -107,18 +100,26 @@ class File
         return $this;
     }
 
-    public function setFile(?SymfonyFile $file): void
-    {
-        $this->file = $file;
-
-        if ($file) {
-            $this->updatedAt = new \DateTimeImmutable();
-        }
-    }
-
-    public function getFile(): ?SymfonyFile
+    public function getFile(): ?UploadedFile
     {
         return $this->file;
     }
 
+    public function setFile(?UploadedFile $file = null): static
+    {
+        $this->file = $file;
+
+        if ($file) {
+            $this->originalName = $file->getClientOriginalName();
+            $this->mimeType = $file->getMimeType();
+            $this->size = $file->getSize();
+        }
+
+        return $this;
+    }
+
+    public function __toString(): string
+    {
+        return $this->originalName ?? 'common.files';
+    }
 }

@@ -61,6 +61,8 @@ class Project
         $this->students = new ArrayCollection();
         $this->professors = new ArrayCollection();
         $this->organization = new ArrayCollection();
+
+        $this->getFiles();
     }
 
     public function getId(): ?int
@@ -118,12 +120,12 @@ class Project
 
     public function getProjectStatus(): ?ProjectStatus
     {
-        return $this->ProjectStatus;
+        return $this->projectStatus;
     }
 
     public function setProjectStatus(?ProjectStatus $ProjectStatus): static
     {
-        $this->ProjectStatus = $ProjectStatus;
+        $this->projectStatus = $ProjectStatus;
 
         return $this;
     }

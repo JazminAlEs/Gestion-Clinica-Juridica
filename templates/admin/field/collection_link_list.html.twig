@@ -1,0 +1,19 @@
+{% set admin_url_generator = field.getCustomOption('adminUrlGenerator') %}
+
+{% if field.value is iterable and field.value|length > 0 %}
+    <ul class="mb-0 ps-3">
+        {% for item in field.value %}
+            <li>
+                <a href="{{ admin_url_generator
+                    .setController(field.getCustomOption('targetCrud'))
+                    .setAction('detail')
+                    .setEntityId(item.id)
+                    .generateUrl() }}">
+                    {{ item }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <span class="text-muted">—</span>
+{% endif %}
