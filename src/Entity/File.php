@@ -117,4 +117,9 @@ class File
 
         return $this;
     }
+
+    public function __toString(): string
+    {
+        return $this->originalName ?? 'common.files';
+    }
 }
