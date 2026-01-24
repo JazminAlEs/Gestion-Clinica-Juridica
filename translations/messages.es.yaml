@@ -52,6 +52,7 @@ department:
   singular: Departamento
 
 file:
+  add: Añadir
   dimensions: Dimensions
   download: Descargar
   max_size: máx. 10MB cada uno
@@ -79,6 +80,7 @@ legal_case:
   assignedProfessor: Profesor asignado
   assignedStudent: Alumno asignado
   description: Descripción
+  existing_files: Archivos Adjuntos
   organization: Organización
   plural: Casos
   professor: Profesor

@@ -2,26 +2,36 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\File;
 use App\Entity\LegalCase;
+use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
 use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
+use Symfony\Component\Form\Extension\Core\Type\FileType as SymfonyFileType;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\String\Slugger\SluggerInterface;
 
 class LegalCaseCrudController extends AbstractCrudController
 {
     private AdminUrlGenerator $adminUrlGenerator;
+    private SluggerInterface $slugger;
+    private string $uploadsDirectory;
 
-    public function __construct(adminUrlGenerator $adminUrlGenerator)
+    public function __construct(adminUrlGenerator $adminUrlGenerator, SluggerInterface $slugger, string $uploadsDirectory)
     {
         $this->adminUrlGenerator = $adminUrlGenerator;
+        $this->slugger = $slugger;
+        $this->uploadsDirectory = $uploadsDirectory;
     }
 
     public static function getEntityFqcn(): string
@@ -89,8 +99,23 @@ class LegalCaseCrudController extends AbstractCrudController
             AssociationField::new('status')->setLabel('legal_case.status')->setCrudController(CaseStatusCrudController::class)->autocomplete(),
             AssociationField::new('organization')->setLabel('legal_case.organization')->autocomplete(),
 
-            FormField::addTab('common.registry'),
+            FormField::addTab('common.files'),
+            AssociationField::new('files')
+                ->setLabel('legal_case.existing_files')
+                ->setTemplatePath('admin/field/files_list.html.twig')
+                ->setCustomOption('allowDelete', true),
 
+            Field::new('uploadedFiles', 'file.add')
+                ->setFormType(SymfonyFileType::class)
+                ->setFormTypeOptions([
+                    'mapped' => false,
+                    'required' => false,
+                    'multiple' => true,
+                    'attr' => ['accept' => '.pdf,.png,.jpg,.jpeg,.doc,.docx']
+                ])
+                ->setHelp('file.select'),
+
+            FormField::addTab('common.registry'),
             FormField::addPanel('common.timestamps')->setColumns(6),
             DateTimeField::new('createdAt')->setLabel('common.created_at')->setDisabled(true),
             DateTimeField::new('updatedAt')->setLabel('common.updated_at')->setDisabled(true),
@@ -127,9 +152,13 @@ class LegalCaseCrudController extends AbstractCrudController
             AssociationField::new('status')->setLabel('legal_case.status')->setCrudController(CaseStatusCrudController::class)->setTemplatePath('admin/field/case_type_badge.html.twig'),
             AssociationField::new('organization')->setLabel('legal_case.organization')->autocomplete(),
 
-            FormField::addTab('common.registry'),
+            FormField::addTab('project.files'),
+            AssociationField::new('files')
+                ->setLabel('project.files')
+                ->setTemplatePath('file/files_download_list.html.twig')
+                ->setCustomOption('adminUrlGenerator', $this->adminUrlGenerator),
 
-            FormField::addPanel('common.timestamps')->setColumns(6),
+            FormField::addTab('common.registry'),
             DateTimeField::new('createdAt')->setLabel('common.created_at'),
             DateTimeField::new('updatedAt')->setLabel('common.updated_at'),
 
@@ -153,5 +182,65 @@ class LegalCaseCrudController extends AbstractCrudController
         }
 
         return [];
+    }
+
+    public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
+    {
+        if (!$entityInstance instanceof LegalCase) {
+            parent::persistEntity($entityManager, $entityInstance);
+            return;
+        }
+
+        $this->handleFileUploads($entityInstance);
+        parent::persistEntity($entityManager, $entityInstance);
+    }
+
+    public function updateEntity(EntityManagerInterface $entityManager, $entityInstance): void
+    {
+        if (!$entityInstance instanceof LegalCase) {
+            parent::updateEntity($entityManager, $entityInstance);
+            return;
+        }
+
+        $this->handleFileUploads($entityInstance);
+        parent::updateEntity($entityManager, $entityInstance);
+    }
+
+    private function handleFileUploads(LegalCase $legalCase): void
+    {
+        $form = $this->getContext()->getRequest()->files->get('LegalCase');
+
+        if (!isset($form['uploadedFiles'])) {
+            return;
+        }
+
+        $uploadedFiles = $form['uploadedFiles'];
+        if (!is_array($uploadedFiles)) {
+            $uploadedFiles = [$uploadedFiles];
+        }
+
+        foreach ($uploadedFiles as $uploadedFile) {
+            if (!$uploadedFile instanceof UploadedFile) {
+                continue;
+            }
+
+            $originalFilename = $uploadedFile->getClientOriginalName();
+            $mimeType = $uploadedFile->getMimeType();
+            $size = $uploadedFile->getSize();
+            $extension = $uploadedFile->guessExtension();
+
+            $safeFilename = $this->slugger->slug(pathinfo($originalFilename, PATHINFO_FILENAME));
+            $newFilename = $safeFilename . '-' . uniqid() . '.' . $extension;
+
+            $uploadedFile->move($this->uploadsDirectory, $newFilename);
+
+            $fileEntity = new File();
+            $fileEntity->setName($newFilename);
+            $fileEntity->setOriginalName($originalFilename);
+            $fileEntity->setMimeType($mimeType);
+            $fileEntity->setSize($size);
+
+            $legalCase->addFile($fileEntity);
+        }
     }
 }
