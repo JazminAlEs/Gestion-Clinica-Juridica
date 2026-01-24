@@ -149,17 +149,33 @@ class ProjectCrudController extends AbstractCrudController
 
             FormField::addTab('common.files'),
             FormField::addPanel('common.files')->setColumns(12),
-            Field::new('uploadedFiles', 'project.files')
+//            Field::new('uploadedFiles', 'project.files')
+//                ->setFormType(SymfonyFileType::class)
+//                ->setFormTypeOptions([
+//                    'mapped' => false,
+//                    'required' => false,
+//                    'multiple' => true,
+//                    'attr' => [
+//                        'accept' => '.pdf,.png,.jpg,.jpeg,.doc,.docx'
+//                    ],
+//                ])
+//                ->setHelp('file.select_files'),
+            //Archivos Existentes
+            AssociationField::new('files')
+                ->setLabel('project.existing_files')
+                ->setTemplatePath('admin/field/files_list.html.twig')
+                ->setCustomOption('allowDelete', true),
+
+            // Subir nuevos archivos
+            Field::new('uploadedFiles', 'file.add')
                 ->setFormType(SymfonyFileType::class)
                 ->setFormTypeOptions([
                     'mapped' => false,
                     'required' => false,
                     'multiple' => true,
-                    'attr' => [
-                        'accept' => '.pdf,.png,.jpg,.jpeg,.doc,.docx'
-                    ],
+                    'attr' => ['accept' => '.pdf,.png,.jpg,.jpeg,.doc,.docx']
                 ])
-                ->setHelp('file.select_files'),
+                ->setHelp('file.select')
         ];
     }
 

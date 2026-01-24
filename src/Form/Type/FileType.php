@@ -16,7 +16,7 @@ class FileType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('file', SymfonyFileType::class, [
-            'label' => 'Seleccionar archivo',
+            'label' => 'files.select',
             'mapped' => false,
             'required' => false,
             'attr' => [
@@ -32,7 +32,7 @@ class FileType extends AbstractType
                         'application/msword',
                         'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
                     ],
-                    'mimeTypesMessage' => 'Solo se permiten archivos PDF, PNG, JPG o DOC',
+                    'mimeTypesMessage' => 'files.allowedMimeTypes',
                 ])
             ],
         ]);
