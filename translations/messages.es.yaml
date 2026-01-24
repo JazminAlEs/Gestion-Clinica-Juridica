@@ -29,6 +29,7 @@ common:
   beneficiary: Beneficiario
   created_at: Creado el
   created_by: Creado por
+  department: Departamento
   end_date: Fecha de Fin
   files: Archivos
   general: General
@@ -105,6 +106,15 @@ menu:
   others: Otros
   user_types: Tipos de usuario
   users: Usuarios
+
+professor:
+  departments: Departamentos
+  first_name: Nombre
+  last_name: Apellidos
+  notes: Notas
+  plural: Profesores
+  singular: Profesor
+  user: Usuario
 
 project:
   coordinator: Coordinador

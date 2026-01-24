@@ -1,2 +1,5 @@
 beneficiary:
   unique_user: "Este usuario ya tiene un beneficiario asociado."
+
+professor:
+  unique_user: Usuario ya asignado a otro profesor

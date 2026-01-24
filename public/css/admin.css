@@ -1,0 +1,16 @@
+/* Limitar toda la columna de Departamentos */
+table.table th.department-column,
+table.table td.department-column {
+    max-width: 200px; /* ajusta al tamaño que quieras */
+    width: 1%; /* fuerza al navegador a que use el contenido mínimo */
+    white-space: normal; /* permite que los badges hagan wrap */
+    vertical-align: middle; /* centra verticalmente */
+    padding: 0.25rem 0.5rem; /* opcional para compactar */
+}
+
+table.table td.department-column div.d-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    justify-content: flex-start; /* badges a la izquierda */
+}
