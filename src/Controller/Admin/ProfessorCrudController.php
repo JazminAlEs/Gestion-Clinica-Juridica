@@ -61,6 +61,8 @@ class ProfessorCrudController extends AbstractCrudController
                 }),
             TextField::new('firstName')->setLabel('professor.first_name'),
             TextField::new('lastName')->setLabel('professor.last_name'),
+            TextField::new('phone')->setLabel('professor.phone'),
+            TextField::new('contactEmail')->setLabel('professor.contact_email'),
             AssociationField::new('departments')
                 ->setLabel('professor.departments')
                 ->setTemplatePath('admin/field/department_badge.html.twig')
@@ -84,6 +86,10 @@ class ProfessorCrudController extends AbstractCrudController
                 ->autocomplete(),
             AssociationField::new('departments')->setLabel('professor.departments')->autocomplete(),
             BooleanField::new('active')->setLabel('common.active'),
+
+            FormField::addTab('professor.contact')->setColumns(6),
+            TextField::new('phone')->setLabel('professor.phone'),
+            TextField::new('contactEmail')->setLabel('professor.contact_email'),
 
             FormField::addTab('common.notes'),
             FormField::addPanel('professor.notes')->setColumns(6),
@@ -120,6 +126,10 @@ class ProfessorCrudController extends AbstractCrudController
                 ->setTemplatePath('admin/field/department_badge.html.twig')
                 ->setFormTypeOptions(['by_reference' => false]),
             BooleanField::new('active')->setLabel('common.active')->setTemplatePath('admin/field/boolean_switch.html.twig'),
+
+            FormField::addPanel('professor.contact')->setColumns(6),
+            TextField::new('phone')->setLabel('professor.phone'),
+            TextField::new('contactEmail')->setLabel('professor.contact_email'),
 
             FormField::addTab('common.notes'),
             FormField::addPanel('professor.notes')->setColumns(6),

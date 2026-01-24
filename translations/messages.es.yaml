@@ -27,6 +27,7 @@ common:
   audit: Registro
   basic_data: Datos Básicos
   beneficiary: Beneficiario
+  contact_email: Email
   created_at: Creado el
   created_by: Creado por
   department: Departamento
@@ -107,11 +108,25 @@ menu:
   user_types: Tipos de usuario
   users: Usuarios
 
+organization:
+  contact: Contacto
+  description: Descripción
+  email: Email
+  name: Nombre
+  notes: Notas
+  phone: Teléfono
+  plural: Organizaciones
+  singular: Organización
+  user: Usuario
+
 professor:
+  contact: Contacto
+  contact_email: Email
   departments: Departamentos
   first_name: Nombre
   last_name: Apellidos
   notes: Notas
+  phone: Teléfono
   plural: Profesores
   singular: Profesor
   user: Usuario
