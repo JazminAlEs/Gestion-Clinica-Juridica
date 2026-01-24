@@ -45,13 +45,18 @@ common:
   updated_at: Actualizado el
   updated_by: Actualizado por
 
+department:
+  description: Descripción
+  name: Nombre
+  plural: Departamentos
+  singular: Departamento
+
 file:
   view: Ver
   download: Descargar
   no_files: No hay archivos asociados a este proyecto
   select_files: Selecciona uno o varios archivos
   max_size: máx. 10MB cada uno
-
 
 home:
   admin_title: Panel de Administrador
