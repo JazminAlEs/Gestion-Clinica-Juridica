@@ -64,7 +64,6 @@ class HomeController extends AbstractDashboardController
         // Collaborators
         yield MenuItem::section('menu.collaborators');
         yield MenuItem::linkToCrud('menu.beneficiaries', 'fas fa-user-friends', Beneficiary::class);
-        yield MenuItem::linkToCrud('menu.professors', 'fas fa-chalkboard-teacher', Professor::class);
         yield MenuItem::linkToCrud('menu.organizations', 'fas fa-building', Organization::class);
 
         // Others

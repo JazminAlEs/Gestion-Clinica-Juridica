@@ -52,11 +52,18 @@ department:
   singular: Departamento
 
 file:
-  view: Ver
+  dimensions: Dimensions
   download: Descargar
-  no_files: No hay archivos asociados a este proyecto
-  select_files: Selecciona uno o varios archivos
   max_size: máx. 10MB cada uno
+  mime_type: Mime Type
+  name: Nombre
+  no_files: No hay archivos asociados a este proyecto
+  plural: Archivos
+  original_name: Nombre Original
+  select_files: Selecciona uno o varios archivos
+  singular: Archivo
+  size: Tamaño
+  view: Ver
 
 home:
   admin_title: Panel de Administrador
