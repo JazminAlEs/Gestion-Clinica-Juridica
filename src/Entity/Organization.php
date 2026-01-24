@@ -8,9 +8,14 @@ use App\Entity\Traits\NotesTrait;
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\OrganizationRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: OrganizationRepository::class)]
 #[ORM\HasLifecycleCallbacks]
+#[UniqueEntity(
+    fields: ['user'],
+    message: 'organization.unique_user'
+)]
 class Organization
 {
     use ContactableTrait;

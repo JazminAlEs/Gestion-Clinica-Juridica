@@ -36,7 +36,7 @@ class Student
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: true)]
-    private ?User $tutor = null;
+    private ?Professor $tutor = null;
 
     #[ORM\Column(type: 'date_immutable', nullable: true)]
     private ?\DateTimeImmutable $internshipStart = null;
@@ -97,12 +97,12 @@ class Student
         return $this;
     }
 
-    public function getTutor(): ?User
+    public function getTutor(): ?Professor
     {
         return $this->tutor;
     }
 
-    public function setTutor(?User $tutor): void
+    public function setTutor(?Professor $tutor): void
     {
         $this->tutor = $tutor;
     }

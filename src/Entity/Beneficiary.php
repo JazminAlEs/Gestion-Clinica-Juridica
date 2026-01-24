@@ -10,9 +10,14 @@ use App\Entity\Traits\NotesTrait;
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\BeneficiaryRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: BeneficiaryRepository::class)]
 #[ORM\HasLifecycleCallbacks]
+#[UniqueEntity(
+    fields: ['user'],
+    message: 'beneficiary.unique_user'
+)]
 class Beneficiary
 {
     use NameableTrait;

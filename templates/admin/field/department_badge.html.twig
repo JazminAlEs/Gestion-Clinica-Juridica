@@ -1,0 +1,23 @@
+{% set colors = {
+    'Civil': '#2563EB',
+    'Mercantil': '#0E7490',
+    'Administrativo': '#0F766E',
+    'Laboral': '#047857',
+    'Penal': '#9b2226',
+    'Penitenciario': '#6D28D9'
+} %}
+
+<div class="d-flex flex-wrap gap-1">
+    {% for department in field.value %}
+        {% set color = colors[department.name]|default('rgba(108,117,125,0.85)') %}
+        <span class="badge"
+              style="background-color: {{ color }}; color: #fff; font-weight: 600; padding: 0.35em 0.65em; border-radius: 0.5rem;">
+            {{ department.name }}
+        </span>
+    {% else %}
+        <span class="badge"
+              style="background-color: rgba(108,117,125,0.3); color: #fff; font-weight: 600; padding: 0.35em 0.65em; border-radius: 0.5rem;">
+            -
+        </span>
+    {% endfor %}
+</div>

@@ -1,5 +1,14 @@
 # translations/messages.es.yaml
 
+beneficiary:
+  first_name: Nombre
+  last_name: Apellidos
+  notes: Notas
+  organization: Organización
+  plural: Beneficiarios
+  singular: Beneficiario
+  user: Usuario
+
 case_status:
   name: Nombre
   plural: Estados de Casos
@@ -17,12 +26,16 @@ common:
   active: Activo
   audit: Registro
   basic_data: Datos Básicos
+  beneficiary: Beneficiario
+  contact_email: Email
   created_at: Creado el
   created_by: Creado por
+  department: Departamento
   end_date: Fecha de Fin
   files: Archivos
   general: General
   id: ID
+  notes: Notas
   registry: Registro
   relationships: Relaciones
   security: Seguridad
@@ -32,23 +45,35 @@ common:
   updated_at: Actualizado el
   updated_by: Actualizado por
 
-file:
-  view: Ver
-  download: Descargar
-  no_files: No hay archivos asociados a este proyecto
-  select_files: Selecciona uno o varios archivos
-  max_size: máx. 10MB cada uno
+department:
+  description: Descripción
+  name: Nombre
+  plural: Departamentos
+  singular: Departamento
 
+file:
+  dimensions: Dimensions
+  download: Descargar
+  max_size: máx. 10MB cada uno
+  mime_type: Mime Type
+  name: Nombre
+  no_files: No hay archivos asociados a este proyecto
+  plural: Archivos
+  original_name: Nombre Original
+  select_files: Selecciona uno o varios archivos
+  singular: Archivo
+  size: Tamaño
+  view: Ver
 
 home:
-  admin_title: "Panel de Administrador"
-  beneficiary_title: "Panel de Beneficiario"
-  info_text: "Esta es la página principal de tu dashboard."
-  organization_title: "Panel de Organización"
-  professor_title: "Panel de Profesor"
-  student_title: "Panel de Estudiante"
-  title: "Inicio"
-  welcome: "¡Buenas, %user%!"
+  admin_title: Panel de Administrador
+  beneficiary_title: Panel de Beneficiario
+  info_text: Esta es la página principal de tu dashboard.
+  organization_title: Panel de Organización
+  professor_title: Panel de Profesor
+  student_title: Panel de Estudiante
+  title: Inicio
+  welcome: ¡Buenas, %user%!
 
 legal_case:
   assignedProfessor: Profesor asignado
@@ -65,35 +90,58 @@ legal_case:
   type: Tipo de caso
 
 login:
-  already_logged_in: "Has iniciado sesión como %user%"
-  email: "Correo electrónico"
-  heading: "Inicia sesión"
-  logout: "Cerrar sesión"
-  password: "Contraseña"
-  remember_me: "Recuérdame"
-  submit: "Entrar"
-  title: "Iniciar sesión"
+  already_logged_in: Has iniciado sesión como %user%
+  email: Correo electrónico
+  heading: Inicia sesión
+  logout: Cerrar sesión
+  password: Contraseña
+  remember_me: Recuérdame
+  submit: Entrar
+  title: Iniciar sesión
 
 menu:
-  beneficiaries: "Beneficiarios"
-  case_statuses: "Estados de caso"
-  case_types: "Tipos de caso"
-  collaborators: "Colaboradores"
-  configuration: "Configuración"
-  dashboard: "Inicio"
-  departments: "Departamentos"
-  files: "Archivos"
-  language: "Idioma"
-  legal_cases: "Casos"
-  organizations: "Organizaciones"
-  professors: "Profesores"
-  projects: "Proyectos"
-  project_statuses: "Estados de proyecto"
-  project_types: "Tipos de proyecto"
-  students: "Alumnos"
-  others: "Otros"
-  user_types: "Tipos de usuario"
-  users: "Usuarios"
+  beneficiaries: Beneficiarios
+  case_statuses: Estados de caso
+  case_types: Tipos de caso
+  collaborators: Colaboradores
+  configuration: Configuración
+  dashboard: Inicio
+  departments: Departamentos
+  files: Archivos
+  language: Idioma
+  legal_cases: Casos
+  organizations: Organizaciones
+  professors: Profesores
+  projects: Proyectos
+  project_statuses: Estados de proyecto
+  project_types: Tipos de proyecto
+  students: Alumnos
+  others: Otros
+  user_types: Tipos de usuario
+  users: Usuarios
+
+organization:
+  contact: Contacto
+  description: Descripción
+  email: Email
+  name: Nombre
+  notes: Notas
+  phone: Teléfono
+  plural: Organizaciones
+  singular: Organización
+  user: Usuario
+
+professor:
+  contact: Contacto
+  contact_email: Email
+  departments: Departamentos
+  first_name: Nombre
+  last_name: Apellidos
+  notes: Notas
+  phone: Teléfono
+  plural: Profesores
+  singular: Profesor
+  user: Usuario
 
 project:
   coordinator: Coordinador
@@ -125,7 +173,19 @@ project_type:
   slug: Slug
 
 student:
+  contact: Contacto
+  contact_email: Email
   default_name: Alumno
+  degree: Grado Universitario
+  first_name: Nombre
+  internship_end: Fecha finalización de prácticas
+  internship_start: Fecha de inicio prácticas
+  last_name: Apellidos
+  phone: Teléfono
+  plural: Estudiantes
+  singular: Estudiante
+  tutor: Tutor
+  user: Usuario
 
 user:
   active: Activo

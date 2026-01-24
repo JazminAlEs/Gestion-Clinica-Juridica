@@ -12,9 +12,14 @@ use App\Repository\ProfessorRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: ProfessorRepository::class)]
 #[ORM\HasLifecycleCallbacks]
+#[UniqueEntity(
+    fields: ['user'],
+    message: 'professor.unique_user'
+)]
 class Professor
 {
     use NameableTrait;
@@ -91,4 +96,10 @@ class Professor
     {
         return $this->getFullName();
     }
+
+    public function getDepartmentsNames(): string
+    {
+        return implode(', ', $this->departments->map(fn($d) => (string)$d)->toArray());
+    }
+
 }
