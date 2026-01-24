@@ -1,5 +1,14 @@
 # translations/messages.es.yaml
 
+beneficiary:
+  first_name: Nombre
+  last_name: Apellidos
+  notes: Notas
+  organization: Organización
+  plural: Beneficiarios
+  singular: Beneficiario
+  user: Usuario
+
 case_status:
   name: Nombre
   plural: Estados de Casos
@@ -17,12 +26,14 @@ common:
   active: Activo
   audit: Registro
   basic_data: Datos Básicos
+  beneficiary: Beneficiario
   created_at: Creado el
   created_by: Creado por
   end_date: Fecha de Fin
   files: Archivos
   general: General
   id: ID
+  notes: Notas
   registry: Registro
   relationships: Relaciones
   security: Seguridad
@@ -41,14 +52,14 @@ file:
 
 
 home:
-  admin_title: "Panel de Administrador"
-  beneficiary_title: "Panel de Beneficiario"
-  info_text: "Esta es la página principal de tu dashboard."
-  organization_title: "Panel de Organización"
-  professor_title: "Panel de Profesor"
-  student_title: "Panel de Estudiante"
-  title: "Inicio"
-  welcome: "¡Buenas, %user%!"
+  admin_title: Panel de Administrador
+  beneficiary_title: Panel de Beneficiario
+  info_text: Esta es la página principal de tu dashboard.
+  organization_title: Panel de Organización
+  professor_title: Panel de Profesor
+  student_title: Panel de Estudiante
+  title: Inicio
+  welcome: ¡Buenas, %user%!
 
 legal_case:
   assignedProfessor: Profesor asignado
@@ -65,35 +76,35 @@ legal_case:
   type: Tipo de caso
 
 login:
-  already_logged_in: "Has iniciado sesión como %user%"
-  email: "Correo electrónico"
-  heading: "Inicia sesión"
-  logout: "Cerrar sesión"
-  password: "Contraseña"
-  remember_me: "Recuérdame"
-  submit: "Entrar"
-  title: "Iniciar sesión"
+  already_logged_in: Has iniciado sesión como %user%
+  email: Correo electrónico
+  heading: Inicia sesión
+  logout: Cerrar sesión
+  password: Contraseña
+  remember_me: Recuérdame
+  submit: Entrar
+  title: Iniciar sesión
 
 menu:
-  beneficiaries: "Beneficiarios"
-  case_statuses: "Estados de caso"
-  case_types: "Tipos de caso"
-  collaborators: "Colaboradores"
-  configuration: "Configuración"
-  dashboard: "Inicio"
-  departments: "Departamentos"
-  files: "Archivos"
-  language: "Idioma"
-  legal_cases: "Casos"
-  organizations: "Organizaciones"
-  professors: "Profesores"
-  projects: "Proyectos"
-  project_statuses: "Estados de proyecto"
-  project_types: "Tipos de proyecto"
-  students: "Alumnos"
-  others: "Otros"
-  user_types: "Tipos de usuario"
-  users: "Usuarios"
+  beneficiaries: Beneficiarios
+  case_statuses: Estados de caso
+  case_types: Tipos de caso
+  collaborators: Colaboradores
+  configuration: Configuración
+  dashboard: Inicio
+  departments: Departamentos
+  files: Archivos
+  language: Idioma
+  legal_cases: Casos
+  organizations: Organizaciones
+  professors: Profesores
+  projects: Proyectos
+  project_statuses: Estados de proyecto
+  project_types: Tipos de proyecto
+  students: Alumnos
+  others: Otros
+  user_types: Tipos de usuario
+  users: Usuarios
 
 project:
   coordinator: Coordinador
