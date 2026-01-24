@@ -20,6 +20,7 @@ common:
   created_at: Creado el
   created_by: Creado por
   end_date: Fecha de Fin
+  files: Archivos
   general: General
   id: ID
   registry: Registro
@@ -30,6 +31,14 @@ common:
   timestamps: Registro Fechas
   updated_at: Actualizado el
   updated_by: Actualizado por
+
+file:
+  view: Ver
+  download: Descargar
+  no_files: No hay archivos asociados a este proyecto
+  select_files: Selecciona uno o varios archivos
+  max_size: máx. 10MB cada uno
+
 
 home:
   admin_title: "Panel de Administrador"
@@ -91,6 +100,7 @@ project:
   dates: Fechas
   description: Descripción
   end_date: Fecha de Fin
+  files: Archivos
   organization: Organización
   plural: Proyectos
   professors: Profesores

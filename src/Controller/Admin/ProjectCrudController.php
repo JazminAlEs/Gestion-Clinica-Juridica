@@ -159,7 +159,7 @@ class ProjectCrudController extends AbstractCrudController
                         'accept' => '.pdf,.png,.jpg,.jpeg,.doc,.docx'
                     ],
                 ])
-                ->setHelp('Selecciona uno o varios archivos (máx. 10MB cada uno)'),
+                ->setHelp('file.select_files'),
         ];
     }
 
