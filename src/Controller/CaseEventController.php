@@ -2,10 +2,12 @@
 
 namespace App\Controller;
 
+use App\Controller\Admin\CaseEventCrudController;
 use App\Entity\CaseEvent;
 use App\Form\CaseEventType;
 use App\Repository\CaseEventRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -15,6 +17,13 @@ use Symfony\Component\Routing\Annotation\Route;
 #[Route('/case/event')]
 class CaseEventController extends AbstractController
 {
+    private AdminUrlGenerator $adminUrlGenerator;
+
+    public function __construct(AdminUrlGenerator $adminUrlGenerator)
+    {
+        $this->adminUrlGenerator = $adminUrlGenerator;
+    }
+
     #[Route('/events', name: 'app_caseevent_events', methods: ['GET'])]
     public function events(CaseEventRepository $repo): JsonResponse
     {
@@ -26,7 +35,11 @@ class CaseEventController extends AbstractController
                 'title' => $e->getTitle(),
                 'start' => $e->getStartAt()->format('Y-m-d H:i:s'),
                 'end' => $e->getEndAt()?->format('Y-m-d H:i:s'),
-                'url' => $this->generateUrl('app_case_event_show', ['id' => $e->getId()]),
+                'url' => $this->adminUrlGenerator
+                    ->setController(CaseEventCrudController::class)
+                    ->setAction('detail')
+                    ->setEntityId($e->getId())
+                    ->generateUrl(),
             ];
         }
 

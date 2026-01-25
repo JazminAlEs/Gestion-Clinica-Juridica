@@ -18,6 +18,7 @@ calendar:
 case_event:
   addEvent: Crear Evento
   description: Descripción
+  detailEvent: Detalles del Evento
   endDate: Fecha fin
   modifyEvent: Modificar Evento
   plural: Eventos
