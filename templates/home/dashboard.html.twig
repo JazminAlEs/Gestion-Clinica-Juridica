@@ -2,7 +2,7 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
 {% block page_title %}
-    Bienvenido a Gestión Clínica Jurídica
+    Bienvenido/a a Gestión Clínica Jurídica
 {% endblock %}
 
 {% block main %}
@@ -17,6 +17,14 @@
             if (!calendarEl) return;
 
             const calendar = new FullCalendar.Calendar(calendarEl, {
+                locale: 'es',
+                firstDay: 1,
+                buttonText: {
+                    today: "{{ 'calendar.today'|trans }}",
+                    month: "{{ 'calendar.month'|trans }}",
+                    week: "{{ 'calendar.week'|trans }}",
+                    day: "{{ 'calendar.day'|trans }}"
+                },
                 initialView: 'dayGridMonth',
                 headerToolbar: {
                     left: 'prev,next today',
