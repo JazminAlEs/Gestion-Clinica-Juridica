@@ -17,6 +17,7 @@ use App\Entity\ProjectType;
 use App\Entity\Student;
 use App\Entity\User;
 use App\Entity\UserType;
+use App\Repository\CaseEventRepository;
 use App\Repository\LegalCaseRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
@@ -29,10 +30,12 @@ use Symfony\Component\HttpFoundation\Response;
 class HomeController extends AbstractDashboardController
 {
     private LegalCaseRepository $legalCaseRepository;
+    private CaseEventRepository $caseEventRepository;
 
-    public function __construct(LegalCaseRepository $legalCaseRepository)
+    public function __construct(LegalCaseRepository $legalCaseRepository, CaseEventRepository $caseEventRepository)
     {
         $this->legalCaseRepository = $legalCaseRepository;
+        $this->caseEventRepository = $caseEventRepository;
     }
 
     public function index(): Response
@@ -53,9 +56,9 @@ class HomeController extends AbstractDashboardController
             'closedCasesThisMonth' => $closedCasesThisMonth,
             'openCases' => $openCases,
             'pendingCases' => $pendingCases,
+            'upcomingEvents' => $this->caseEventRepository->findUpcomingEvents(5),
         ]);
 
-        //return $this->render('home/dashboard.html.twig');
     }
 
     public function configureDashboard(): Dashboard

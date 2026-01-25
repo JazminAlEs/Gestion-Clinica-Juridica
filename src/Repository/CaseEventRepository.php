@@ -21,28 +21,15 @@ class CaseEventRepository extends ServiceEntityRepository
         parent::__construct($registry, CaseEvent::class);
     }
 
-//    /**
-//     * @return CaseEvent[] Returns an array of CaseEvent objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('c')
-//            ->andWhere('c.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('c.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    public function findUpcomingEvents(int $limit = 5): array
+    {
+        return $this->createQueryBuilder('e')
+            ->andWhere('e.startAt >= :now')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->orderBy('e.startAt', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
 
-//    public function findOneBySomeField($value): ?CaseEvent
-//    {
-//        return $this->createQueryBuilder('c')
-//            ->andWhere('c.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
 }

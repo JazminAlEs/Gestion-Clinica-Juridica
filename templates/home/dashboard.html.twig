@@ -6,19 +6,98 @@
 {% endblock %}
 
 {% block main %}
-    <div class="dashboard-panels">
-        {# Panel 1: Calendario #}
-        <div class="dashboard-calendar-wrapper">
-            <div id="calendar-holder"></div>
-        </div>
-        {# Panel 2: Estadísticas #}
-        <div class="stats-panel">
-            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">{{ 'dashboard.statistics'|trans }}</h2>
-            <div class="relative flex justify-center items-center" style="height: 260px;">
-                <canvas id="casesChart"></canvas>
+    <div class="container-fluid">
+
+        {# Fila 1: KPIs #}
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h6>Casos abiertos</h6>
+                        <h3>{{ openCases }}</h3>
+                    </div>
+                </div>
             </div>
+
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h6>Cerrados este mes</h6>
+                        <h3>{{ closedCasesThisMonth }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h6>Pendientes</h6>
+                        <h3>{{ pendingCases }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h6>Total casos</h6>
+                        <h3>{{ openCases + closedCasesThisMonth + pendingCases }}</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        {# Fila 2: Calendario + Chart #}
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">Calendario</div>
+                    <div class="card-body">
+                        <div id="calendar-holder"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card mb-3">
+                    <div class="card-header">Estadísticas</div>
+                    <div class="card-body" style="height: 260px;">
+                        <canvas id="casesChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">Próximos eventos</div>
+                    <div class="card-body">
+                        <ul class="timeline">
+                            {% for event in upcomingEvents %}
+                                <li class="timeline-item">
+                                    <div class="timeline-date">
+                                        {{ event.startAt|date('d/m') }}
+                                    </div>
+                                    <div class="timeline-content">
+                                        {{ event.title }}
+                                        <div class="text-muted small">
+                                            {{ event.startAt|date('H:i') }}
+                                        </div>
+                                    </div>
+                                </li>
+                            {% else %}
+                                <li class="text-muted text-center">
+                                    No hay eventos próximos
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
     </div>
+
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -80,7 +159,11 @@
                 options: {
                     responsive: true,
                     cutout: '65%',
+                    maintainAspectRatio: false,
                     plugins: {
+                        labels: {
+                            boxWidth: 12
+                        },
                         legend: {
                             position: 'bottom'
                         }
