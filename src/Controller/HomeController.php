@@ -43,22 +43,18 @@ class HomeController extends AbstractDashboardController
         //return parent::index();
         $now = new \DateTimeImmutable();
 
-        // Casos cerrados este mes
-        $closedCasesThisMonth = $this->legalCaseRepository->countCasesByStatusAndMonth('Cerrado', $now);
-
-        // Casos abiertos
-        $openCases = $this->legalCaseRepository->countCasesByStatus('En progreso');
-
-        // Casos pendientes
-        $pendingCases = $this->legalCaseRepository->countCasesByStatus('Pendiente documentación');
+        $openCases = $this->legalCaseRepository->countCasesByCategory('abiertos');
+        $pendingCases = $this->legalCaseRepository->countCasesByCategory('pendientes');
+        $closedCasesThisMonth = $this->legalCaseRepository->countCasesByCategory('cerrados', $now);
+        $totalCases = $this->legalCaseRepository->countTotalCases();
 
         return $this->render('home/dashboard.html.twig', [
-            'closedCasesThisMonth' => $closedCasesThisMonth,
             'openCases' => $openCases,
             'pendingCases' => $pendingCases,
+            'closedCasesThisMonth' => $closedCasesThisMonth,
+            'totalCases' => $totalCases,
             'upcomingEvents' => $this->caseEventRepository->findUpcomingEvents(5),
         ]);
-
     }
 
     public function configureDashboard(): Dashboard

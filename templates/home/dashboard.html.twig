@@ -54,7 +54,12 @@
                 <div class="card">
                     <div class="card-header">Calendario</div>
                     <div class="card-body">
-                        <div id="calendar-holder"></div>
+                        <div id="calendar-holder"
+                             data-today="{{ 'calendar.today'|trans }}"
+                             data-month="{{ 'calendar.month'|trans }}"
+                             data-week="{{ 'calendar.week'|trans }}"
+                             data-day="{{ 'calendar.day'|trans }}">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -62,9 +67,13 @@
             <div class="col-md-4">
 
                 <div class="card mb-3">
-                    <div class="card-header">Estadísticas</div>
-                    <div class="card-body" style="height: 260px;">
-                        <canvas id="casesChart"></canvas>
+                    <div class="card-header">Estadísticas Mensuales</div>
+                    <div class="card-body" style="height: 350px;">
+                        <canvas id="casesChart"
+                                data-open="{{ openCases }}"
+                                data-closed="{{ closedCasesThisMonth }}"
+                                data-pending="{{ pendingCases }}">
+                        </canvas>
                     </div>
                 </div>
 
@@ -92,85 +101,12 @@
                         </ul>
                     </div>
                 </div>
-
             </div>
-
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const calendarEl = document.getElementById('calendar-holder');
-            if (!calendarEl) return;
-
-            const calendar = new FullCalendar.Calendar(calendarEl, {
-                locale: 'es',
-                firstDay: 1,
-                buttonText: {
-                    today: "{{ 'calendar.today'|trans }}",
-                    month: "{{ 'calendar.month'|trans }}",
-                    week: "{{ 'calendar.week'|trans }}",
-                    day: "{{ 'calendar.day'|trans }}"
-                },
-                initialView: 'dayGridMonth',
-                headerToolbar: {
-                    left: 'prev,next today',
-                    center: 'title',
-                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
-                },
-                events: "/case/event/events",
-                eventTimeFormat: {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    hour12: false
-                },
-                height: 'auto',
-                aspectRatio: 1.5
-            });
-
-            calendar.render();
-        });
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const ctx = document.getElementById('casesChart');
-            if (!ctx) return;
-
-            new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Cerrados', 'Abiertos', 'Pendientes'],
-                    datasets: [{
-                        data: [
-                            {{ closedCasesThisMonth }},
-                            {{ openCases }},
-                            {{ pendingCases }}
-                        ],
-                        backgroundColor: [
-                            '#22c55e',
-                            '#3b82f6',
-                            '#f59e0b'
-                        ],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    cutout: '65%',
-                    maintainAspectRatio: false,
-                    plugins: {
-                        labels: {
-                            boxWidth: 12
-                        },
-                        legend: {
-                            position: 'bottom'
-                        }
-                    }
-                }
-            });
-        });
-    </script>
-
+    <script src="{{ asset('js/calendar.js') }}"></script>
+    <script type="module" src="{{ asset('js/dashboardStatistics.js') }}"></script>
 {% endblock %}
