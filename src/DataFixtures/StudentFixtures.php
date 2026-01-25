@@ -54,7 +54,7 @@ class StudentFixtures extends Fixture implements DependentFixtureInterface
 
             // Asignar tutor aleatorio de los profesores
             $tutorIndex = rand(0, 9); // suponiendo que hay 10 profesores cargados
-            $tutor = $this->getReference('professor_' . $tutorIndex, Professor::class)->getUser();
+            $tutor = $this->getReference('professor_' . $tutorIndex, Professor::class);
             $student->setTutor($tutor);
 
             // Fechas de prácticas aleatorias

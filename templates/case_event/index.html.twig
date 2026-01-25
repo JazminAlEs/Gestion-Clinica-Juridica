@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CaseEvent index{% endblock %}
+
+{% block body %}
+    <h1>CaseEvent index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>StartAt</th>
+                <th>EndAt</th>
+                <th>Title</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for case_event in case_events %}
+            <tr>
+                <td>{{ case_event.id }}</td>
+                <td>{{ case_event.startAt ? case_event.startAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ case_event.endAt ? case_event.endAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ case_event.title }}</td>
+                <td>
+                    <a href="{{ path('app_case_event_show', {'id': case_event.id}) }}">show</a>
+                    <a href="{{ path('app_case_event_edit', {'id': case_event.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_case_event_new') }}">Create new</a>
+{% endblock %}

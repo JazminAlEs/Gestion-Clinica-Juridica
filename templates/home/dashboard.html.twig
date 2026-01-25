@@ -1,5 +1,39 @@
+{# templates/home/dashboard.html.twig #}
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
-{% block content %}
-    <h1>Bienvenido a Gestión Clínica Jurídica</h1>
+{% block page_title %}
+    Bienvenido a Gestión Clínica Jurídica
+{% endblock %}
+
+{% block main %}
+    <div class="dashboard-calendar-wrapper">
+        <div id="calendar-holder"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const calendarEl = document.getElementById('calendar-holder');
+            if (!calendarEl) return;
+
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                events: "/case/event/events",
+                eventTimeFormat: {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                },
+                height: 'auto',
+                aspectRatio: 1.5
+            });
+
+            calendar.render();
+        });
+    </script>
 {% endblock %}

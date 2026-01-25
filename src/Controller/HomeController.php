@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Beneficiary;
+use App\Entity\CaseEvent;
 use App\Entity\CaseStatus;
 use App\Entity\CaseType;
 use App\Entity\Department;
@@ -17,6 +18,7 @@ use App\Entity\Student;
 use App\Entity\User;
 use App\Entity\UserType;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
@@ -41,13 +43,21 @@ class HomeController extends AbstractDashboardController
     {
         return Dashboard::new()
             ->setTitle('CJ')
-            ->setTranslationDomain('messages');
+            ->setTranslationDomain('messages')
+            ->renderContentMaximized();
+    }
+
+    public function configureAssets(): Assets
+    {
+        return Assets::new()
+            ->addCssFile('assets/styles/admin.css');
     }
 
     public function configureMenuItems(): iterable
     {
         // Dashboard
         yield MenuItem::linkToDashboard('menu.dashboard', 'fa fa-home');
+        yield MenuItem::linkToCrud('menu.events', 'fas fa-briefcase', CaseEvent::class);
 
         // Legal cases
         yield MenuItem::section('menu.legal_cases');

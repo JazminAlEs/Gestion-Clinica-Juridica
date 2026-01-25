@@ -1,0 +1,26 @@
+{# templates/case_event/calendar.html.twig #}
+<div id="calendar-holder" style="height: 600px;"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const calendarEl = document.getElementById('calendar-holder');
+
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            editable: true,
+            eventSources: [{
+                url: "{{ path('app_caseevent_events') }}",
+                method: 'GET'
+            }],
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            }
+        });
+
+        calendar.render();
+    });
+</script>
+

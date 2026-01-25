@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New CaseEvent{% endblock %}
+
+{% block body %}
+    <h1>Create new CaseEvent</h1>
+
+    {{ include('case_event/_form.html.twig') }}
+
+    <a href="{{ path('app_case_event_index') }}">back to list</a>
+{% endblock %}
