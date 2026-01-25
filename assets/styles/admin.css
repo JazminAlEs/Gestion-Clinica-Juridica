@@ -1,11 +1,8 @@
 /* Contenedor flexible de los paneles */
 .dashboard-panels {
     display: flex;
-    gap: 2em;
-    justify-content: center;
-    flex-wrap: wrap;
-    max-width: 1200px;
-    margin: 0 auto;
+    gap: 20px;
+    align-items: stretch;
 }
 
 /* Cada panel */
@@ -18,7 +15,7 @@
 
 /* Panel del calendario: ancho fijo */
 .dashboard-calendar-wrapper {
-    flex: 0 0 400px; /* ancho fijo de 400px */
+    flex: 2;
 }
 
 /* Panel de ejemplo: ocupa el resto */
@@ -29,4 +26,57 @@
 /* Calendario dentro del panel */
 #calendar-holder {
     width: 100%; /* que se ajuste al ancho del panel */
+}
+
+/* Panel de estadísticas */
+.stats-panel {
+    background-color: #ffffff;
+    border-radius: 1rem; /* rounded-xl */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Tarjetas de estadísticas */
+.stat-card {
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: black; /* texto negro */
+    margin-bottom: 1rem;
+}
+
+.stat-card.blue {
+    background-color: #3b82f6;
+    color: white;
+}
+
+/* azul */
+.stat-card.green {
+    background-color: #10b981;
+    color: white;
+}
+
+/* verde */
+.stat-card.yellow {
+    background-color: #facc15;
+    color: black;
+}
+
+.dashboard-stats {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.dashboard-stats h2 {
+    margin-bottom: 16px;
 }

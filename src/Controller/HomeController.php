@@ -17,6 +17,7 @@ use App\Entity\ProjectType;
 use App\Entity\Student;
 use App\Entity\User;
 use App\Entity\UserType;
+use App\Repository\LegalCaseRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
@@ -27,16 +28,34 @@ use Symfony\Component\HttpFoundation\Response;
 #[AdminDashboard(routePath: '/home', routeName: 'home')]
 class HomeController extends AbstractDashboardController
 {
+    private LegalCaseRepository $legalCaseRepository;
+
+    public function __construct(LegalCaseRepository $legalCaseRepository)
+    {
+        $this->legalCaseRepository = $legalCaseRepository;
+    }
+
     public function index(): Response
     {
         //return parent::index();
+        $now = new \DateTimeImmutable();
 
-        return $this->render('home/dashboard.html.twig');
+        // Casos cerrados este mes
+        $closedCasesThisMonth = $this->legalCaseRepository->countCasesByStatusAndMonth('Cerrado', $now);
 
-        // Option 3. You can render some custom template to display a proper dashboard with widgets, etc.
-        // (tip: it's easier if your template extends from @EasyAdmin/page/content.html.twig)
-        //
-        // return $this->render('some/path/my-dashboard.html.twig');
+        // Casos abiertos
+        $openCases = $this->legalCaseRepository->countCasesByStatus('En progreso');
+
+        // Casos pendientes
+        $pendingCases = $this->legalCaseRepository->countCasesByStatus('Pendiente documentación');
+
+        return $this->render('home/dashboard.html.twig', [
+            'closedCasesThisMonth' => $closedCasesThisMonth,
+            'openCases' => $openCases,
+            'pendingCases' => $pendingCases,
+        ]);
+
+        //return $this->render('home/dashboard.html.twig');
     }
 
     public function configureDashboard(): Dashboard

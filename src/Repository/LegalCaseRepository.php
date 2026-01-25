@@ -21,28 +21,33 @@ class LegalCaseRepository extends ServiceEntityRepository
         parent::__construct($registry, LegalCase::class);
     }
 
-//    /**
-//     * @return LegalCase[] Returns an array of LegalCase objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('l')
-//            ->andWhere('l.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('l.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    public function countCasesByStatusAndMonth(string $statusName, \DateTimeImmutable $date): int
+    {
+        $start = $date->modify('first day of this month')->setTime(0, 0, 0);
+        $end = $date->modify('last day of this month')->setTime(23, 59, 59);
 
-//    public function findOneBySomeField($value): ?LegalCase
-//    {
-//        return $this->createQueryBuilder('l')
-//            ->andWhere('l.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        return $this->createQueryBuilder('lc')
+            ->select('COUNT(lc.id)')
+            ->leftJoin('lc.status', 'cs')
+            ->andWhere('cs.name = :status')
+            ->andWhere('lc.createdAt BETWEEN :start AND :end')
+            ->setParameters([
+                'status' => $statusName,
+                'start' => $start,
+                'end' => $end,
+            ])
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countCasesByStatus(string $statusName): int
+    {
+        return $this->createQueryBuilder('lc')
+            ->select('COUNT(lc.id)')
+            ->leftJoin('lc.status', 'cs')
+            ->andWhere('cs.name = :status')
+            ->setParameter('status', $statusName)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }

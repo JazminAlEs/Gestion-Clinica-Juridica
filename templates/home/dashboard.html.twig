@@ -6,10 +6,19 @@
 {% endblock %}
 
 {% block main %}
-    <div class="dashboard-calendar-wrapper">
-        <div id="calendar-holder"></div>
+    <div class="dashboard-panels">
+        {# Panel 1: Calendario #}
+        <div class="dashboard-calendar-wrapper">
+            <div id="calendar-holder"></div>
+        </div>
+        {# Panel 2: Estadísticas #}
+        <div class="stats-panel">
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">{{ 'dashboard.statistics'|trans }}</h2>
+            <div class="relative flex justify-center items-center" style="height: 260px;">
+                <canvas id="casesChart"></canvas>
+            </div>
+        </div>
     </div>
-
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -44,4 +53,41 @@
             calendar.render();
         });
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('casesChart');
+            if (!ctx) return;
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cerrados', 'Abiertos', 'Pendientes'],
+                    datasets: [{
+                        data: [
+                            {{ closedCasesThisMonth }},
+                            {{ openCases }},
+                            {{ pendingCases }}
+                        ],
+                        backgroundColor: [
+                            '#22c55e',
+                            '#3b82f6',
+                            '#f59e0b'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '65%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
 {% endblock %}

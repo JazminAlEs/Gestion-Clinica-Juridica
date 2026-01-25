@@ -62,6 +62,12 @@ common:
   updated_at: Actualizado el
   updated_by: Actualizado por
 
+dashboard:
+  statistics: Estadísticas
+  closed_cases_this_month: Casos cerrados este mes
+  open_cases: Casos Abiertos
+  pending_cases: Casos Pendientes
+
 department:
   description: Descripción
   name: Nombre
