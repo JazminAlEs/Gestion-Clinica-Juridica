@@ -9,6 +9,23 @@ beneficiary:
   singular: Beneficiario
   user: Usuario
 
+calendar:
+  day: Día
+  month: Mes
+  today: Hoy
+  week: Semana
+
+case_event:
+  addEvent: Crear Evento
+  description: Descripción
+  detailEvent: Detalles del Evento
+  endDate: Fecha fin
+  modifyEvent: Modificar Evento
+  plural: Eventos
+  singular: Evento
+  startDate: Fecha de inicio
+  title: Título
+
 case_status:
   name: Nombre
   plural: Estados de Casos
@@ -109,6 +126,7 @@ menu:
   configuration: Configuración
   dashboard: Inicio
   departments: Departamentos
+  events: Eventos
   files: Archivos
   language: Idioma
   legal_cases: Casos

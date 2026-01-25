@@ -1,0 +1,17 @@
+/* Centrar el contenido principal del dashboard */
+.ea-dashboard .content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Contenedor del calendario */
+.dashboard-calendar-wrapper {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Calendario a ancho completo dentro del wrapper */
+#calendar-holder {
+    width: 100%;
+    height: 600px;
+}
