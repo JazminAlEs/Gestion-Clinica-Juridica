@@ -89,7 +89,7 @@ class CaseEventCrudController extends AbstractCrudController
             FormField::addTab('common.general'),
             IdField::new('id')->setLabel('common.id'),
             TextField::new('title')->setLabel('case_event.title'),
-            TextEditorField::new('description')->setLabel('case_event.description'),
+            TextField::new('description')->setLabel('case_event.description')->renderAsHtml(),
             DateTimeField::new('startAt')->setLabel('case_event.startDate'),
             DateTimeField::new('endAt')->setLabel('case_event.endDate'),
         ];
