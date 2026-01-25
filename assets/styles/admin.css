@@ -1,32 +1,93 @@
-/* Contenedor flexible de los paneles */
-.dashboard-panels {
+/* Tarjetas de estadísticas */
+.stat-card {
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     display: flex;
-    gap: 2em;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    max-width: 1200px;
-    margin: 0 auto;
+    color: black; /* texto negro */
+    margin-bottom: 1rem;
 }
 
-/* Cada panel */
-.dashboard-panel {
-    background: #fff;
-    border-radius: 0.5em;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-    padding: 1em;
+.stat-card.blue {
+    background-color: #3b82f6;
+    color: white;
 }
 
-/* Panel del calendario: ancho fijo */
-.dashboard-calendar-wrapper {
-    flex: 0 0 400px; /* ancho fijo de 400px */
+/* azul */
+.stat-card.green {
+    background-color: #10b981;
+    color: white;
 }
 
-/* Panel de ejemplo: ocupa el resto */
-.dashboard-other-wrapper {
+/* verde */
+.stat-card.yellow {
+    background-color: #facc15;
+    color: black;
+}
+
+.dashboard-stats {
     flex: 1;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
 }
 
-/* Calendario dentro del panel */
-#calendar-holder {
-    width: 100%; /* que se ajuste al ancho del panel */
+.dashboard-stats h2 {
+    margin-bottom: 16px;
 }
+
+/* Tarjetas de Timeline */
+.timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e5e7eb;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    background: #3b82f6;
+    border-radius: 50%;
+}
+
+.timeline-date {
+    width: 40px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.timeline-content {
+    background: #f9fafb;
+    padding: 8px 12px;
+    border-radius: 6px;
+    width: 100%;
+}
+

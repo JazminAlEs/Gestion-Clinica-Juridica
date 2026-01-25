@@ -1,0 +1,26 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+.wrapper {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar-wrapper {
+    width: 250px; /* ajusta según tu layout */
+    height: 100%;
+    overflow-y: auto; /* scroll de la sidebar */
+}
+
+.main-content {
+    flex: 1; /* ocupa el resto */
+    display: flex;
+    flex-direction: column;
+}
+
+.ea-content {
+    flex: 1;
+    overflow-y: auto;
+}

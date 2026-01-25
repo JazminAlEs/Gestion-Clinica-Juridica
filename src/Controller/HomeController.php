@@ -17,6 +17,8 @@ use App\Entity\ProjectType;
 use App\Entity\Student;
 use App\Entity\User;
 use App\Entity\UserType;
+use App\Repository\CaseEventRepository;
+use App\Repository\LegalCaseRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
@@ -27,16 +29,32 @@ use Symfony\Component\HttpFoundation\Response;
 #[AdminDashboard(routePath: '/home', routeName: 'home')]
 class HomeController extends AbstractDashboardController
 {
+    private LegalCaseRepository $legalCaseRepository;
+    private CaseEventRepository $caseEventRepository;
+
+    public function __construct(LegalCaseRepository $legalCaseRepository, CaseEventRepository $caseEventRepository)
+    {
+        $this->legalCaseRepository = $legalCaseRepository;
+        $this->caseEventRepository = $caseEventRepository;
+    }
+
     public function index(): Response
     {
         //return parent::index();
+        $now = new \DateTimeImmutable();
 
-        return $this->render('home/dashboard.html.twig');
+        $openCases = $this->legalCaseRepository->countCasesByCategory('abiertos');
+        $pendingCases = $this->legalCaseRepository->countCasesByCategory('pendientes');
+        $closedCasesThisMonth = $this->legalCaseRepository->countCasesByCategory('cerrados', $now);
+        $totalCases = $this->legalCaseRepository->countTotalCases();
 
-        // Option 3. You can render some custom template to display a proper dashboard with widgets, etc.
-        // (tip: it's easier if your template extends from @EasyAdmin/page/content.html.twig)
-        //
-        // return $this->render('some/path/my-dashboard.html.twig');
+        return $this->render('home/dashboard.html.twig', [
+            'openCases' => $openCases,
+            'pendingCases' => $pendingCases,
+            'closedCasesThisMonth' => $closedCasesThisMonth,
+            'totalCases' => $totalCases,
+            'upcomingEvents' => $this->caseEventRepository->findUpcomingEvents(5),
+        ]);
     }
 
     public function configureDashboard(): Dashboard

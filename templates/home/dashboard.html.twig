@@ -6,42 +6,107 @@
 {% endblock %}
 
 {% block main %}
-    <div class="dashboard-calendar-wrapper">
-        <div id="calendar-holder"></div>
+    <div class="container-fluid">
+
+        {# Fila 1: KPIs #}
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h6>Casos abiertos</h6>
+                        <h3>{{ openCases }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h6>Cerrados este mes</h6>
+                        <h3>{{ closedCasesThisMonth }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h6>Pendientes</h6>
+                        <h3>{{ pendingCases }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h6>Total casos</h6>
+                        <h3>{{ openCases + closedCasesThisMonth + pendingCases }}</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        {# Fila 2: Calendario + Chart #}
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">Calendario</div>
+                    <div class="card-body">
+                        <div id="calendar-holder"
+                             data-today="{{ 'calendar.today'|trans }}"
+                             data-month="{{ 'calendar.month'|trans }}"
+                             data-week="{{ 'calendar.week'|trans }}"
+                             data-day="{{ 'calendar.day'|trans }}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card mb-3">
+                    <div class="card-header">Estadísticas Mensuales</div>
+                    <div class="card-body" style="height: 350px;">
+                        <canvas id="casesChart"
+                                data-open="{{ openCases }}"
+                                data-closed="{{ closedCasesThisMonth }}"
+                                data-pending="{{ pendingCases }}">
+                        </canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">Próximos eventos</div>
+                    <div class="card-body">
+                        <ul class="timeline">
+                            {% for event in upcomingEvents %}
+                                <li class="timeline-item">
+                                    <div class="timeline-date">
+                                        {{ event.startAt|date('d/m') }}
+                                    </div>
+                                    <div class="timeline-content">
+                                        {{ event.title }}
+                                        <div class="text-muted small">
+                                            {{ event.startAt|date('H:i') }}
+                                        </div>
+                                    </div>
+                                </li>
+                            {% else %}
+                                <li class="text-muted text-center">
+                                    No hay eventos próximos
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const calendarEl = document.getElementById('calendar-holder');
-            if (!calendarEl) return;
-
-            const calendar = new FullCalendar.Calendar(calendarEl, {
-                locale: 'es',
-                firstDay: 1,
-                buttonText: {
-                    today: "{{ 'calendar.today'|trans }}",
-                    month: "{{ 'calendar.month'|trans }}",
-                    week: "{{ 'calendar.week'|trans }}",
-                    day: "{{ 'calendar.day'|trans }}"
-                },
-                initialView: 'dayGridMonth',
-                headerToolbar: {
-                    left: 'prev,next today',
-                    center: 'title',
-                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
-                },
-                events: "/case/event/events",
-                eventTimeFormat: {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    hour12: false
-                },
-                height: 'auto',
-                aspectRatio: 1.5
-            });
-
-            calendar.render();
-        });
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="{{ asset('js/calendar.js') }}"></script>
+    <script type="module" src="{{ asset('js/dashboardStatistics.js') }}"></script>
 {% endblock %}
