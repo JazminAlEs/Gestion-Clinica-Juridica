@@ -8,6 +8,7 @@ use App\Entity\CaseStatus;
 use App\Entity\CaseType;
 use App\Entity\Department;
 use App\Entity\File;
+use App\Entity\GeneratedReport;
 use App\Entity\LegalCase;
 use App\Entity\Organization;
 use App\Entity\Professor;
@@ -88,6 +89,15 @@ class HomeController extends AbstractDashboardController
             yield MenuItem::linkToCrud('menu.case_types', 'fas fa-list', CaseType::class);
             yield MenuItem::linkToCrud('menu.case_statuses', 'fas fa-flag', CaseStatus::class);
         }
+
+        //Generated Reports
+        if ($this->isGranted('ROLE_ADMIN')) {
+            yield MenuItem::linkToCrud('menu.reports', 'fas fa-file-pdf', GeneratedReport::class);
+        } // Estudiantes y profesores también lo ven
+        elseif ($this->isGranted('ROLE_STUDENT') || $this->isGranted('ROLE_PROFESSOR')) {
+            yield MenuItem::linkToCrud('menu.reports', 'fas fa-file-pdf', GeneratedReport::class);
+        }
+
 
         // Projects
         if ($this->isGranted('ROLE_ADMIN')) {

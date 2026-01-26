@@ -142,6 +142,7 @@ menu:
   projects: Proyectos
   project_statuses: Estados de proyecto
   project_types: Tipos de proyecto
+  reports: Informes
   students: Alumnos
   others: Otros
   user_types: Tipos de usuario
@@ -198,6 +199,19 @@ project_type:
   plural: Tipos de Proyectos
   singular: Tipo de Proyecto
   slug: Slug
+
+report:
+  created_at: Fecha de generación
+  download: Descargar PDF
+  file_size: Tamaño del archivo
+  filename: Nombre del archivo
+  generated_by: Generado por
+  legal_case: Caso relacionado
+  notes: Notas
+  plural: Informes Generados
+  singular: Informe
+  title: Título del informe
+  type: Tipo de informe
 
 student:
   contact: Contacto
