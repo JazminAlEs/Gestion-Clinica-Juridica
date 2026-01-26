@@ -76,36 +76,60 @@ class HomeController extends AbstractDashboardController
     {
         // Dashboard
         yield MenuItem::linkToDashboard('menu.dashboard', 'fa fa-home');
-        yield MenuItem::linkToCrud('menu.events', 'fas fa-briefcase', CaseEvent::class);
+
+        if (!$this->isGranted('ROLE_BENEFICIARY') && !$this->isGranted('ROLE_ORGANIZATION')) {
+            yield MenuItem::linkToCrud('menu.events', 'fas fa-briefcase', CaseEvent::class);
+        }
 
         // Legal cases
         yield MenuItem::section('menu.legal_cases');
         yield MenuItem::linkToCrud('menu.legal_cases', 'fas fa-briefcase', LegalCase::class);
-        yield MenuItem::linkToCrud('menu.case_types', 'fas fa-list', CaseType::class);
-        yield MenuItem::linkToCrud('menu.case_statuses', 'fas fa-flag', CaseStatus::class);
+        if ($this->isGranted('ROLE_ADMIN')) {
+            yield MenuItem::linkToCrud('menu.case_types', 'fas fa-list', CaseType::class);
+            yield MenuItem::linkToCrud('menu.case_statuses', 'fas fa-flag', CaseStatus::class);
+        }
 
         // Projects
-        yield MenuItem::section('menu.projects');
-        yield MenuItem::linkToCrud('menu.projects', 'fas fa-project-diagram', Project::class);
-        yield MenuItem::linkToCrud('menu.project_types', 'fas fa-list-alt', ProjectType::class);
-        yield MenuItem::linkToCrud('menu.project_statuses', 'fas fa-flag-checkered', ProjectStatus::class);
+        if ($this->isGranted('ROLE_ADMIN')) {
+            // Admins ven todo sin filtros
+            yield MenuItem::section('menu.projects');
+            yield MenuItem::linkToCrud('menu.projects', 'fas fa-project-diagram', Project::class);
+            yield MenuItem::linkToCrud('menu.project_types', 'fas fa-list-alt', ProjectType::class);
+            yield MenuItem::linkToCrud('menu.project_statuses', 'fas fa-flag-checkered', ProjectStatus::class);
+        } elseif ($this->isGranted('ROLE_STUDENT')) {
+            // Estudiantes ven dos opciones separadas
+            yield MenuItem::section('menu.projects');
+            yield MenuItem::linkToCrud('Proyectos que coordino', 'fas fa-user-tie', Project::class)
+                ->setQueryParameter('filter', 'coordinator');
+            yield MenuItem::linkToCrud('Proyectos donde participo', 'fas fa-users', Project::class)
+                ->setQueryParameter('filter', 'participant');
+        } elseif ($this->isGranted('ROLE_PROFESSOR') || $this->isGranted('ROLE_ORGANIZATION')) {
+            // Profesores y organizaciones ven todos sus proyectos
+            yield MenuItem::section('menu.projects');
+            yield MenuItem::linkToCrud('menu.projects', 'fas fa-project-diagram', Project::class);
+        }
+
 
         // Collaborators
-        yield MenuItem::section('menu.collaborators');
-        yield MenuItem::linkToCrud('menu.beneficiaries', 'fas fa-user-friends', Beneficiary::class);
-        yield MenuItem::linkToCrud('menu.organizations', 'fas fa-building', Organization::class);
+        if ($this->isGranted('ROLE_ADMIN')) {
+            yield MenuItem::section('menu.collaborators');
+            yield MenuItem::linkToCrud('menu.beneficiaries', 'fas fa-user-friends', Beneficiary::class);
+            yield MenuItem::linkToCrud('menu.organizations', 'fas fa-building', Organization::class);
+        }
 
         // Others
-        yield MenuItem::section('menu.others');
-        yield MenuItem::linkToCrud('menu.departments', 'fas fa-sitemap', Department::class);
-        yield MenuItem::linkToCrud('menu.files', 'fas fa-file', File::class);
+        if ($this->isGranted('ROLE_ADMIN')) {
+            yield MenuItem::section('menu.others');
+            yield MenuItem::linkToCrud('menu.departments', 'fas fa-sitemap', Department::class);
+            yield MenuItem::linkToCrud('menu.files', 'fas fa-file', File::class);
+        }
 
         // Users
-        yield MenuItem::section('menu.users');
+        yield MenuItem::section('menu.users')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToCrud('menu.users', 'fas fa-user', User::class)->setPermission('ROLE_ADMIN');
-        yield MenuItem::linkToCrud('menu.students', 'fas fa-graduation-cap', Student::class);
-        yield MenuItem::linkToCrud('menu.professors', 'fas fa-chalkboard-teacher', Professor::class);
-        yield MenuItem::linkToCrud('menu.user_types', 'fas fa-user-tag', UserType::class);
+        yield MenuItem::linkToCrud('menu.students', 'fas fa-graduation-cap', Student::class)->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkToCrud('menu.professors', 'fas fa-chalkboard-teacher', Professor::class)->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkToCrud('menu.user_types', 'fas fa-user-tag', UserType::class)->setPermission('ROLE_ADMIN');
 
         // Configuration
         yield MenuItem::section('menu.configuration');

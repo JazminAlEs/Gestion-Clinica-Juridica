@@ -8,11 +8,16 @@ use App\Entity\Professor;
 use App\Entity\Project;
 use App\Entity\ProjectType;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FilterCollection;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\SearchDto;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
@@ -49,11 +54,94 @@ class ProjectCrudController extends AbstractCrudController
 
     public function configureCrud(Crud $crud): Crud
     {
+        $title = 'project.plural';
+
+        if ($this->isGranted('ROLE_STUDENT')) {
+            $request = $this->getContext()?->getRequest();
+            if ($request) {
+                $filterType = $request->query->get('filter');
+
+                if ($filterType === 'coordinator') {
+                    $title = 'Proyectos que coordino';
+                } elseif ($filterType === 'participant') {
+                    $title = 'Proyectos donde participo';
+                }
+            }
+        }
+
         return $crud
             ->setFormOptions(['attr' => ['enctype' => 'multipart/form-data']])
             ->setEntityLabelInSingular('project.singular')
-            ->setEntityLabelInPlural('project.plural')
+            ->setEntityLabelInPlural($title)
             ->setDefaultSort(['id' => 'DESC']);
+    }
+
+
+    public function createIndexQueryBuilder(SearchDto $searchDto, EntityDto $entityDto, FieldCollection $fields, FilterCollection $filters): QueryBuilder
+    {
+        $qb = parent::createIndexQueryBuilder($searchDto, $entityDto, $fields, $filters);
+        $user = $this->getUser();
+
+        if (!$user) {
+            return $qb->andWhere('1 = 0');
+        }
+
+        // Admin - ve todo
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return $qb;
+        }
+
+        // Professor - ve proyectos donde está asignado
+        if ($this->isGranted('ROLE_PROFESSOR')) {
+            $professor = $user->getProfessor();
+            if ($professor) {
+                return $qb
+                    ->leftJoin('entity.professors', 'p')
+                    ->andWhere('p = :professor')
+                    ->setParameter('professor', $professor);
+            }
+        }
+
+        // Student - filtros según el parámetro
+        if ($this->isGranted('ROLE_STUDENT')) {
+            $student = $user->getStudent();
+            if ($student) {
+                $request = $this->getContext()->getRequest();
+                $filterType = $request->query->get('filter');
+
+                if ($filterType === 'coordinator') {
+                    // Solo proyectos que coordina
+                    return $qb
+                        ->andWhere('entity.coordinator = :student')
+                        ->setParameter('student', $student);
+                } elseif ($filterType === 'participant') {
+                    // Solo proyectos donde participa (pero NO coordina)
+                    return $qb
+                        ->leftJoin('entity.students', 's')
+                        ->andWhere('s = :student AND (entity.coordinator IS NULL OR entity.coordinator != :student)')
+                        ->setParameter('student', $student);
+                } else {
+                    // Por defecto (si accede directamente sin filtro), todos sus proyectos
+                    return $qb
+                        ->leftJoin('entity.students', 's')
+                        ->andWhere('s = :student OR entity.coordinator = :student')
+                        ->setParameter('student', $student);
+                }
+            }
+        }
+
+        // Organization - ve solo sus proyectos
+        if ($this->isGranted('ROLE_ORGANIZATION')) {
+            $organization = $user->getOrganization();
+            if ($organization) {
+                return $qb
+                    ->leftJoin('entity.organization', 'o')
+                    ->andWhere('o = :organization')
+                    ->setParameter('organization', $organization);
+            }
+        }
+
+        return $qb->andWhere('1 = 0');
     }
 
     public function configureActions(Actions $actions): Actions
