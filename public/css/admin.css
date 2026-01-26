@@ -1,16 +1,170 @@
-/* Limitar toda la columna de Departamentos */
-table.table th.department-column,
-table.table td.department-column {
-    max-width: 200px; /* ajusta al tamaño que quieras */
-    width: 1%; /* fuerza al navegador a que use el contenido mínimo */
-    white-space: normal; /* permite que los badges hagan wrap */
-    vertical-align: middle; /* centra verticalmente */
-    padding: 0.25rem 0.5rem; /* opcional para compactar */
+/* Fondo general del sidebar */
+.sidebar,
+.sidebar .main-header,
+.sidebar .navbar,
+.sidebar #main-menu,
+.sidebar .menu {
+    background-color: #1F2937 !important;
 }
 
-table.table td.department-column div.d-flex {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    justify-content: flex-start; /* badges a la izquierda */
+/* Texto */
+.sidebar,
+.sidebar a,
+.sidebar .menu-item-label,
+.sidebar .menu-icon,
+.sidebar .menu-header {
+    color: #D4E2FF !important;
 }
+
+.sidebar .menu-item.active > a.menu-item-contents {
+    background-color: #123055 !important; /* tu color activo */
+    color: #ffffff !important; /* texto */
+}
+
+/* Quitar cualquier borde o pseudo-elemento que pueda generar efecto de “barra” */
+.sidebar .menu-item.active > a.menu-item-contents::before,
+.sidebar .menu-item.active > a.menu-item-contents::after {
+    content: none !important;
+}
+
+/* Opcional: quitar sombra si existiera */
+.sidebar .menu-item.active > a.menu-item-contents {
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Items */
+.sidebar .menu-item > a {
+    background: transparent !important;
+    border-radius: min(5px) !important;
+    padding: min(2px) !important;
+}
+
+/* Hover */
+.sidebar .menu-item > a:hover {
+    background-color: #20467b !important;
+    color: #ffffff !important;
+    border-radius: min(5px) !important;
+    padding: min(2px) !important;
+}
+
+/* Activo */
+.sidebar .menu-item.active > a,
+.sidebar .menu-item > a:focus {
+    outline: none !important; /* quita el contorno por focus */
+    box-shadow: none !important; /* quita las “barras” laterales */
+    border: none !important; /* por si hay borders aplicados */
+}
+
+.sidebar .menu-item.active > a {
+    background-color: #123055 !important; /* tu color activo */
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Quitar cualquier borde lateral o estilo de foco del item activo */
+.sidebar .menu-item.active > a,
+.sidebar .menu-item > a:focus,
+.sidebar .menu-item > a:active {
+    outline: none !important;
+    box-shadow: none !important;
+    border-left: none !important; /* borra la línea vertical izquierda */
+    border-right: none !important; /* borra la línea vertical derecha */
+    background-color: #123055 !important; /* fondo activo de tu paleta */
+    color: #ffffff !important;
+}
+
+/* Quitar las barras blancas que aparecen a los lados del item activo */
+.sidebar .menu-item.active > a::before,
+.sidebar .menu-item.active > a::after {
+    content: none !important;
+}
+
+
+/* Tarjetas de estadísticas */
+.stat-card {
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: black; /* texto negro */
+    margin-bottom: 1rem;
+}
+
+.stat-card.blue {
+    background-color: #3b82f6;
+    color: white;
+}
+
+/* azul */
+.stat-card.green {
+    background-color: #10b981;
+    color: white;
+}
+
+/* verde */
+.stat-card.yellow {
+    background-color: #facc15;
+    color: black;
+}
+
+.dashboard-stats {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.dashboard-stats h2 {
+    margin-bottom: 16px;
+}
+
+/* Tarjetas de Timeline */
+.timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e5e7eb;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 40px; /* espacio para el puntito */
+}
+
+.timeline-item::before {
+    left: 0; /* a la izquierda del padding */
+    top: 50%; /* centrado verticalmente */
+    transform: translateY(-50%);
+}
+
+.timeline-date {
+    width: 40px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.timeline-content {
+    background: #f9fafb;
+    padding: 8px 12px;
+    border-radius: 6px;
+    width: 100%;
+}
+

@@ -68,7 +68,7 @@ class HomeController extends AbstractDashboardController
     public function configureAssets(): Assets
     {
         return Assets::new()
-            ->addCssFile('assets/styles/admin.css');
+            ->addCssFile('css/admin.css');
     }
 
     public function configureMenuItems(): iterable
