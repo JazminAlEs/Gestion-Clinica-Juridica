@@ -17,8 +17,6 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use EasyCorp\Bundle\EasyAdminBundle\Filter\EntityFilter;
-use EasyCorp\Bundle\EasyAdminBundle\Filter\TextFilter;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
 use Symfony\Component\Form\Extension\Core\Type\FileType as SymfonyFileType;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -47,7 +45,7 @@ class LegalCaseCrudController extends AbstractCrudController
         return $crud
             ->setEntityLabelInSingular('legal_case.singular')
             ->setEntityLabelInPlural('legal_case.plural')
-            ->setDefaultSort(['id' => 'DESC']);
+            ->setDefaultSort(['createdAt' => 'DESC']);
     }
 
     public function configureActions(Actions $actions): Actions
@@ -60,11 +58,15 @@ class LegalCaseCrudController extends AbstractCrudController
     public function configureFilters(Filters $filters): Filters
     {
         return $filters
-            ->add(TextFilter::new('title', 'Título'))
-            ->add(EntityFilter::new('assignedStudent', 'Estudiante Asignado'))
-            ->add(EntityFilter::new('assignedProfessor', 'Profesor Tutor'))
-            ->add(EntityFilter::new('beneficiary', 'Beneficiario'))
-            ->add(EntityFilter::new('status', 'Estado'));
+            ->add('title')
+            ->add('assignedStudent')
+            ->add('assignedProfessor')
+            ->add('beneficiary')
+            ->add('type')
+            ->add('status')
+            ->add('organization')
+            ->add('createdAt')
+            ->add('updatedAt');
     }
 
     public function configureIndexFields(): iterable
