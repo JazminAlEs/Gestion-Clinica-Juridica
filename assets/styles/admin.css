@@ -1,3 +1,39 @@
+/* Fondo general del sidebar */
+.sidebar,
+.sidebar .main-header,
+.sidebar .navbar,
+.sidebar #main-menu,
+.sidebar .menu {
+    background-color: #121212 !important;
+}
+
+/* Texto */
+.sidebar,
+.sidebar a,
+.sidebar .menu-item-label,
+.sidebar .menu-icon,
+.sidebar .menu-header {
+    color: #D4E2FF !important;
+}
+
+/* Items */
+.sidebar .menu-item > a {
+    background: transparent !important;
+}
+
+/* Hover */
+.sidebar .menu-item > a:hover {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+/* Activo */
+.sidebar .menu-item.active > a {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+}
+
+
 /* Tarjetas de estadísticas */
 .stat-card {
     border-radius: 0.75rem;

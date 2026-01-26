@@ -2,58 +2,63 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
 {% block page_title %}
-    Bienvenido/a a Gestión Clínica Jurídica
+    <h2 class="fw-bold display-6 mb-6">Bienvenido/a a la Clínica Jurídica</h2>
 {% endblock %}
 
 {% block main %}
     <div class="container-fluid">
 
         {# Fila 1: KPIs #}
-        <div class="row mb-4">
+        <div class="row g-3 mb-4">
             <div class="col-md-3">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h6>Casos abiertos</h6>
-                        <h3>{{ openCases }}</h3>
+                <div class="card shadow-sm rounded p-3 text-center">
+                    <div class="d-flex justify-content-center align-items-center mb-1">
+                        <h6 class="text-muted mb-0">Casos abiertos</h6>
+                        <i class="fas fa-folder-open fa-lg text-primary ms-2"></i>
                     </div>
+                    <h3 class="fw-bold">{{ openCases }}</h3>
                 </div>
             </div>
 
             <div class="col-md-3">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h6>Cerrados este mes</h6>
-                        <h3>{{ closedCasesThisMonth }}</h3>
+                <div class="card shadow-sm rounded p-3 text-center">
+                    <div class="d-flex justify-content-center align-items-center mb-1">
+                        <h6 class="text-muted mb-0">Cerrados este mes</h6>
+                        <i class="fas fa-check-circle fa-lg text-success ms-2"></i>
                     </div>
+                    <h3 class="fw-bold">{{ closedCasesThisMonth }}</h3>
                 </div>
             </div>
 
             <div class="col-md-3">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h6>Pendientes</h6>
-                        <h3>{{ pendingCases }}</h3>
+                <div class="card shadow-sm rounded p-3 text-center">
+                    <div class="d-flex justify-content-center align-items-center mb-1">
+                        <h6 class="text-muted mb-0">Pendientes</h6>
+                        <i class="fas fa-hourglass-half fa-lg text-warning ms-2"></i>
                     </div>
+                    <h3 class="fw-bold">{{ pendingCases }}</h3>
                 </div>
             </div>
 
             <div class="col-md-3">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h6>Total casos</h6>
-                        <h3>{{ openCases + closedCasesThisMonth + pendingCases }}</h3>
+                <div class="card shadow-sm rounded p-3 text-center">
+                    <div class="d-flex justify-content-center align-items-center mb-1">
+                        <h6 class="text-muted mb-0">Total casos</h6>
+                        <i class="fas fa-list fa-lg text-secondary ms-2"></i>
                     </div>
+                    <h3 class="fw-bold">{{ openCases + closedCasesThisMonth + pendingCases }}</h3>
                 </div>
             </div>
-
         </div>
 
         {# Fila 2: Calendario + Chart #}
-        <div class="row mb-4">
-            <div class="col-md-8">
-                <div class="card">
-                    <div class="card-header">Calendario</div>
-                    <div class="card-body">
+        <div class="row g-3 mb-4">
+            <div class="col-lg-8">
+                <div class="card shadow-sm rounded">
+                    <div class="card-header text-white fw-bold" style="background-color:#20467b; font-size:1.2rem;">
+                        Calendario
+                    </div>
+                    <div class="card-body p-3">
                         <div id="calendar-holder"
                              data-today="{{ 'calendar.today'|trans }}"
                              data-month="{{ 'calendar.month'|trans }}"
@@ -63,12 +68,12 @@
                     </div>
                 </div>
             </div>
-
-            <div class="col-md-4">
-
-                <div class="card mb-3">
-                    <div class="card-header">Estadísticas Mensuales</div>
-                    <div class="card-body" style="height: 350px;">
+            <div class="col-lg-4">
+                <div class="card shadow-sm rounded mb-3">
+                    <div class="card-header text-white fw-bold" style="background-color:#20467B; font-size:1.1rem;">
+                        Estadísticas Mensuales
+                    </div>
+                    <div class="card-body p-3" style="height: 350px;">
                         <canvas id="casesChart"
                                 data-open="{{ openCases }}"
                                 data-closed="{{ closedCasesThisMonth }}"
@@ -77,21 +82,19 @@
                     </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-header">Próximos eventos</div>
-                    <div class="card-body">
-                        <ul class="timeline">
+                <div class="card shadow-sm rounded">
+                    <div class="card-header text-white fw-bold" style="background-color:#800000; font-size:1.1rem;">
+                        Próximos eventos
+                    </div>
+                    <div class="card-body p-3">
+                        <ul class="timeline list-unstyled">
                             {% for event in upcomingEvents %}
-                                <li class="timeline-item">
-                                    <div class="timeline-date">
-                                        {{ event.startAt|date('d/m') }}
+                                <li class="timeline-item mb-2 p-2 rounded bg-light">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fw-semibold">{{ event.startAt|date('d/m') }}</span>
+                                        <span class="text-muted small">{{ event.startAt|date('H:i') }}</span>
                                     </div>
-                                    <div class="timeline-content">
-                                        {{ event.title }}
-                                        <div class="text-muted small">
-                                            {{ event.startAt|date('H:i') }}
-                                        </div>
-                                    </div>
+                                    <div>{{ event.title }}</div>
                                 </li>
                             {% else %}
                                 <li class="text-muted text-center">
