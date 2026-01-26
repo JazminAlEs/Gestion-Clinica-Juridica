@@ -35,9 +35,9 @@ class LegalCaseRepository extends ServiceEntityRepository
     public function countCasesByCategory(string $category, ?\DateTimeImmutable $month = null): int
     {
         $statusMap = [
-            'abiertos' => ['113', '114', '117'], // Sin empezar, En progreso, Expediente en progreso
-            'pendientes' => ['115', '116'],       // Pendiente documentación, Pendiente respuesta
-            'cerrados' => ['118'],             // Cerrado
+            'abiertos' => ['1', '2', '5'], // Sin empezar, En progreso, Expediente en progreso
+            'pendientes' => ['3', '4'],       // Pendiente documentación, Pendiente respuesta
+            'cerrados' => ['6'],             // Cerrado
         ];
 
         if (!isset($statusMap[$category])) {

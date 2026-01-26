@@ -36,7 +36,7 @@ case_type:
   description: Descripción
   name: Nombre
   plural: Tipos de Casos
-  singular: Caso
+  singular: Tipo de Caso
   slug: Slug
 
 common:
@@ -194,8 +194,8 @@ project_status:
 
 project_type:
   name: Nombre
-  plural: Tipos de Casos
-  singular: Tipo de Caso
+  plural: Tipos de Proyectos
+  singular: Tipo de Proyecto
   slug: Slug
 
 student:
