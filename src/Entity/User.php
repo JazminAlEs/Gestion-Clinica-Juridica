@@ -32,6 +32,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?UserType $type = null;
     // admin | student | collaborator | organization | beneficiary
 
+    #[ORM\OneToOne(mappedBy: 'user', targetEntity: Student::class)]
+    private ?Student $student = null;
+
+    #[ORM\OneToOne(mappedBy: 'user', targetEntity: Beneficiary::class)]
+    private ?Beneficiary $beneficiary = null;
+
+    #[ORM\OneToOne(mappedBy: 'user', targetEntity: Professor::class)]
+    private ?Professor $professor = null;
+
+    #[ORM\OneToOne(mappedBy: 'user', targetEntity: Organization::class)]
+    private ?Organization $organization = null;
+
     /**
      * @var string The hashed password
      */
@@ -156,4 +168,47 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->email ?? '';
     }
 
+    public function getStudent(): ?Student
+    {
+        return $this->student;
+    }
+
+    public function setStudent(?Student $student): self
+    {
+        $this->student = $student;
+        return $this;
+    }
+
+    public function getBeneficiary(): ?Beneficiary
+    {
+        return $this->beneficiary;
+    }
+
+    public function setBeneficiary(?Beneficiary $beneficiary): self
+    {
+        $this->beneficiary = $beneficiary;
+        return $this;
+    }
+
+    public function getProfessor(): ?Professor
+    {
+        return $this->professor;
+    }
+
+    public function setProfessor(?Professor $professor): self
+    {
+        $this->professor = $professor;
+        return $this;
+    }
+
+    public function getOrganization(): ?Organization
+    {
+        return $this->organization;
+    }
+
+    public function setOrganization(?Organization $organization): self
+    {
+        $this->organization = $organization;
+        return $this;
+    }
 }

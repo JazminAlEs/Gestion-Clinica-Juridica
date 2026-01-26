@@ -5,11 +5,16 @@ namespace App\Controller\Admin;
 use App\Entity\File;
 use App\Entity\LegalCase;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FilterCollection;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\SearchDto;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
@@ -46,6 +51,63 @@ class LegalCaseCrudController extends AbstractCrudController
             ->setEntityLabelInSingular('legal_case.singular')
             ->setEntityLabelInPlural('legal_case.plural')
             ->setDefaultSort(['createdAt' => 'DESC']);
+    }
+
+    public function createIndexQueryBuilder(SearchDto $searchDto, EntityDto $entityDto, FieldCollection $fields, FilterCollection $filters): QueryBuilder
+    {
+        $qb = parent::createIndexQueryBuilder($searchDto, $entityDto, $fields, $filters);
+        $user = $this->getUser();
+
+        if (!$user) {
+            return $qb->andWhere('1 = 0');
+        }
+
+        // Admin->all
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return $qb;
+        }
+
+        // Professor->casos asignado
+        if ($this->isGranted('ROLE_PROFESSOR')) {
+            $professor = $user->getProfessor();
+            if ($professor) {
+                return $qb
+                    ->andWhere('entity.assignedProfessor = :professor')
+                    ->setParameter('professor', $professor);
+            }
+        }
+
+        // Student->sus casos
+        if ($this->isGranted('ROLE_STUDENT')) {
+            $student = $user->getStudent();
+            if ($student) {
+                return $qb
+                    ->andWhere('entity.assignedStudent = :student')
+                    ->setParameter('student', $student);
+            }
+        }
+
+        // Beneficiario->sus casos
+        if ($this->isGranted('ROLE_BENEFICIARY')) {
+            $beneficiary = $user->getBeneficiary();
+            if ($beneficiary) {
+                return $qb
+                    ->andWhere('entity.beneficiary = :beneficiary')
+                    ->setParameter('beneficiary', $beneficiary);
+            }
+        }
+
+        // Organization->sus casos
+        if ($this->isGranted('ROLE_ORGANIZATION')) {
+            $organization = $user->getOrganization();
+            if ($organization) {
+                return $qb
+                    ->andWhere('entity.organization = :organization')
+                    ->setParameter('organization', $organization);
+            }
+        }
+
+        return $qb->andWhere('1 = 0');
     }
 
     public function configureActions(Actions $actions): Actions
