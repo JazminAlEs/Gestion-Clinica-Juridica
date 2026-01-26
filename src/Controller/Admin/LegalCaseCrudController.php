@@ -50,8 +50,16 @@ class LegalCaseCrudController extends AbstractCrudController
 
     public function configureActions(Actions $actions): Actions
     {
+        // Crear acción personalizada para generar PDF
+        $generatePdf = Action::new('generatePdf', 'Generar Informe', 'fa fa-file-pdf')
+            ->linkToRoute('admin_legal_case_generate_pdf', function (LegalCase $entity): array {
+                return ['id' => $entity->getId()];
+            })
+            ->addCssClass('btn btn-outline-secondary btn-sm');
+
         return $actions
             ->add(Crud::PAGE_INDEX, Action::DETAIL)
+            ->add(Crud::PAGE_INDEX, $generatePdf)
             ->disable(Action::DELETE, Action::BATCH_DELETE);
     }
 
