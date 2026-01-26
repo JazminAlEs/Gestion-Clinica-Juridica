@@ -1,3 +1,26 @@
+.sidebar-logo {
+    background-color: #1F2937; /* mismo color que el sidebar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.main-header .navbar .brand-logo .logo-custom {
+    text-indent: -9999px; /* oculta el texto "CJ" */
+    display: block;
+    width: 150px; /* ajusta ancho de tu logo */
+    height: 50px; /* ajusta alto de tu logo */
+    background: url('../images/logo.png') no-repeat center center;
+    background-size: contain;
+}
+
+.sidebar-logo img {
+    max-height: 60px;
+    width: auto;
+    display: block;
+}
+
 /* Fondo general del sidebar */
 .sidebar,
 .sidebar .main-header,

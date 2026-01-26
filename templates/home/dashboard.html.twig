@@ -1,6 +1,14 @@
 {# templates/home/dashboard.html.twig #}
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
+{% block sidebar_header %}
+    <div class="sidebar-logo text-center p-3">
+        <a href="{{ path('home') }}">
+            <img src="{{ asset('images/logo.png') }}" style="max-height:50px;" alt="CJ Logo">
+        </a>
+    </div>
+{% endblock %}
+
 {% block page_title %}
     <h2 class="fw-bold display-6 mb-6">Bienvenido/a a la Clínica Jurídica</h2>
 {% endblock %}

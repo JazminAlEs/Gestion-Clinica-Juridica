@@ -60,7 +60,8 @@ class HomeController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('CJ')
+            ->setTitle('<img src="../images/logo.png" style="max-height:50px;" alt="CJ Logo">')
+            ->setFaviconPath('images/logo.png')
             ->setTranslationDomain('messages')
             ->renderContentMaximized();
     }
