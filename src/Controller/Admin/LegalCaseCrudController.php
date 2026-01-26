@@ -71,6 +71,8 @@ class LegalCaseCrudController extends AbstractCrudController
             TextField::new('title')->setLabel('legal_case.title'),
             AssociationField::new('assignedStudent')->setLabel('legal_case.assignedStudent'),
             AssociationField::new('assignedProfessor')->setLabel('legal_case.assignedProfessor'),
+            AssociationField::new('beneficiary')
+                ->setLabel('legal_case.beneficiary'),
             AssociationField::new('type')
                 ->setLabel('legal_case.type')
                 ->setCrudController(CaseTypeCrudController::class)
@@ -95,6 +97,9 @@ class LegalCaseCrudController extends AbstractCrudController
             FormField::addPanel('legal_case.relationships')->setColumns(6),
             AssociationField::new('assignedStudent')->setLabel('legal_case.student')->autocomplete(),
             AssociationField::new('assignedProfessor')->setLabel('legal_case.professor')->autocomplete(),
+            AssociationField::new('beneficiary')
+                ->setLabel('legal_case.beneficiary')
+                ->autocomplete(),
             AssociationField::new('type')->setLabel('legal_case.type')->setCrudController(CaseTypeCrudController::class)->autocomplete(),
             AssociationField::new('status')->setLabel('legal_case.status')->setCrudController(CaseStatusCrudController::class)->autocomplete(),
             AssociationField::new('organization')->setLabel('legal_case.organization')->autocomplete(),
@@ -148,6 +153,8 @@ class LegalCaseCrudController extends AbstractCrudController
             FormField::addPanel('legal_case.relationships')->setColumns(6),
             AssociationField::new('assignedStudent')->setLabel('legal_case.student')->autocomplete(),
             AssociationField::new('assignedProfessor')->setLabel('legal_case.professor')->autocomplete(),
+            AssociationField::new('beneficiary')
+                ->setLabel('legal_case.beneficiary'),
             AssociationField::new('type')->setLabel('legal_case.type')->setCrudController(CaseTypeCrudController::class)->setTemplatePath('admin/field/case_type_badge.html.twig'),
             AssociationField::new('status')->setLabel('legal_case.status')->setCrudController(CaseStatusCrudController::class)->setTemplatePath('admin/field/case_type_badge.html.twig'),
             AssociationField::new('organization')->setLabel('legal_case.organization')->autocomplete(),

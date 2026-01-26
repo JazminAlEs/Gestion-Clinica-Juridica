@@ -6,6 +6,7 @@ use App\Entity\Traits\FileableTrait;
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\LegalCaseRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: LegalCaseRepository::class)]
 #[ORM\HasLifecycleCallbacks]
@@ -22,7 +23,10 @@ class LegalCase
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
+    #[ORM\Column(type: 'text', nullable: true)]
+    #[Assert\Length(
+        max: 1000,
+        maxMessage: 'La descripción no puede superar los {{ limit }} caracteres.')]
     private ?string $description = null;
 
     #[ORM\ManyToOne]
@@ -32,6 +36,10 @@ class LegalCase
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: true)]
     private ?Professor $assignedProfessor = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?Beneficiary $beneficiary = null;
 
     #[ORM\ManyToOne]
     private ?CaseType $type = null;
@@ -134,6 +142,17 @@ class LegalCase
     {
         $this->organization = $organization;
 
+        return $this;
+    }
+
+    public function getBeneficiary(): ?Beneficiary
+    {
+        return $this->beneficiary;
+    }
+
+    public function setBeneficiary(?Beneficiary $beneficiary): static
+    {
+        $this->beneficiary = $beneficiary;
         return $this;
     }
 }

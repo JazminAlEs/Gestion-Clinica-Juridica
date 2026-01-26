@@ -67,4 +67,17 @@ class Beneficiary
 
         return $this;
     }
+
+    public function getFullName(): string
+    {
+        $first = $this->firstName ?? '';
+        $last = $this->lastName ?? '';
+        $fullName = trim("$first $last");
+        return $fullName !== '' ? $fullName : 'Beneficiario';
+    }
+
+    public function __toString(): string
+    {
+        return $this->getFullName();
+    }
 }
