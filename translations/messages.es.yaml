@@ -102,6 +102,7 @@ home:
 legal_case:
   assignedProfessor: Profesor asignado
   assignedStudent: Alumno asignado
+  beneficiary: Beneficiario/a
   description: Descripción
   existing_files: Archivos Adjuntos
   organization: Organización

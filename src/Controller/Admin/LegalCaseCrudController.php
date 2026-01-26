@@ -8,6 +8,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
@@ -44,7 +45,7 @@ class LegalCaseCrudController extends AbstractCrudController
         return $crud
             ->setEntityLabelInSingular('legal_case.singular')
             ->setEntityLabelInPlural('legal_case.plural')
-            ->setDefaultSort(['id' => 'DESC']);
+            ->setDefaultSort(['createdAt' => 'DESC']);
     }
 
     public function configureActions(Actions $actions): Actions
@@ -52,6 +53,20 @@ class LegalCaseCrudController extends AbstractCrudController
         return $actions
             ->add(Crud::PAGE_INDEX, Action::DETAIL)
             ->disable(Action::DELETE, Action::BATCH_DELETE);
+    }
+
+    public function configureFilters(Filters $filters): Filters
+    {
+        return $filters
+            ->add('title')
+            ->add('assignedStudent')
+            ->add('assignedProfessor')
+            ->add('beneficiary')
+            ->add('type')
+            ->add('status')
+            ->add('organization')
+            ->add('createdAt')
+            ->add('updatedAt');
     }
 
     public function configureIndexFields(): iterable
@@ -71,6 +86,8 @@ class LegalCaseCrudController extends AbstractCrudController
             TextField::new('title')->setLabel('legal_case.title'),
             AssociationField::new('assignedStudent')->setLabel('legal_case.assignedStudent'),
             AssociationField::new('assignedProfessor')->setLabel('legal_case.assignedProfessor'),
+            AssociationField::new('beneficiary')
+                ->setLabel('legal_case.beneficiary'),
             AssociationField::new('type')
                 ->setLabel('legal_case.type')
                 ->setCrudController(CaseTypeCrudController::class)
@@ -95,6 +112,9 @@ class LegalCaseCrudController extends AbstractCrudController
             FormField::addPanel('legal_case.relationships')->setColumns(6),
             AssociationField::new('assignedStudent')->setLabel('legal_case.student')->autocomplete(),
             AssociationField::new('assignedProfessor')->setLabel('legal_case.professor')->autocomplete(),
+            AssociationField::new('beneficiary')
+                ->setLabel('legal_case.beneficiary')
+                ->autocomplete(),
             AssociationField::new('type')->setLabel('legal_case.type')->setCrudController(CaseTypeCrudController::class)->autocomplete(),
             AssociationField::new('status')->setLabel('legal_case.status')->setCrudController(CaseStatusCrudController::class)->autocomplete(),
             AssociationField::new('organization')->setLabel('legal_case.organization')->autocomplete(),
@@ -148,6 +168,8 @@ class LegalCaseCrudController extends AbstractCrudController
             FormField::addPanel('legal_case.relationships')->setColumns(6),
             AssociationField::new('assignedStudent')->setLabel('legal_case.student')->autocomplete(),
             AssociationField::new('assignedProfessor')->setLabel('legal_case.professor')->autocomplete(),
+            AssociationField::new('beneficiary')
+                ->setLabel('legal_case.beneficiary'),
             AssociationField::new('type')->setLabel('legal_case.type')->setCrudController(CaseTypeCrudController::class)->setTemplatePath('admin/field/case_type_badge.html.twig'),
             AssociationField::new('status')->setLabel('legal_case.status')->setCrudController(CaseStatusCrudController::class)->setTemplatePath('admin/field/case_type_badge.html.twig'),
             AssociationField::new('organization')->setLabel('legal_case.organization')->autocomplete(),
