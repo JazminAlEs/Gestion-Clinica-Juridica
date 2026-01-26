@@ -24,3 +24,62 @@ html, body {
     flex: 1;
     overflow-y: auto;
 }
+
+/* Altura personalizada para la columna izquierda */
+.h-custom-2 {
+    height: 100%;
+}
+
+/* Estilo para la columna derecha con imagen de fondo */
+.bg-image-vertical {
+    position: relative;
+    overflow: hidden;
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: cover; /* cubrir toda la columna */
+}
+
+/* Opcional: ajustar la imagen del logo */
+.px-5.ms-xl-4 img {
+    width: 60px;
+    margin-bottom: 1rem;
+}
+
+/* Botón estilo MDB */
+.btn-info {
+    background-color: #17a2b8;
+    border: none;
+}
+
+.btn-info:hover {
+    background-color: #138496;
+}
+
+/* Labels flotantes estilo MDB */
+.form-outline {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.form-outline input {
+    height: calc(3rem + 2px);
+}
+
+.form-outline label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 1rem;
+    pointer-events: none;
+    transition: 0.2s;
+}
+
+.form-outline input:focus + label,
+.form-outline input:not(:placeholder-shown) + label {
+    transform: translateY(-50%) scale(0.8);
+    top: -0.5rem;
+    left: 0.75rem;
+    color: #20467b;
+    background-color: white;
+    padding: 0 0.25rem;
+}

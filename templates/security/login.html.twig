@@ -1,44 +1,92 @@
-{% extends 'base.html.twig' %}
+{% extends 'layouts/login_base.html.twig' %}
 {% trans_default_domain 'messages' %}
 
-{% block title %}{{ 'login.title'|trans }}{% endblock %}
+{% block title %}Login CJ{% endblock %}
+
+{% block head %}
+    {{ parent() }}
+    <link rel="icon" type="image/png" href="{{ asset('favicon.ico') }}">
+{% endblock %}
 
 {% block body %}
-    <form method="post">
-        {% if error %}
-            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-        {% endif %}
+    <section class="vh-100">
+        <div class="container-fluid h-100">
+            <div class="row h-100">
 
-        {% if app.user %}
-            <div class="mb-3">
-                {{ 'login.already_logged_in'|trans({'%user%': app.user.userIdentifier}) }}
-                <a href="{{ path('app_logout') }}">{{ 'login.logout'|trans }}</a>
+                <!-- IZQUIERDA: formulario -->
+                <div class="col-sm-6 d-flex align-items-center justify-content-center">
+                    <div style="width: 23rem;">
+                        <h1 class="mb-2">Clínica Jurídica</h1>
+                        <h5 class="mb-4 text-muted">Plataforma de Gestión</h5>
+
+                        {% if error %}
+                            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                        {% endif %}
+
+                        <form method="post">
+                            <div class="mb-3">
+                                <label for="inputEmail" class="form-label">Email</label>
+                                <input type="email" id="inputEmail" name="email" value="{{ last_username }}"
+                                       class="form-control" required autofocus>
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputPassword" class="form-label">Password</label>
+                                <input type="password" id="inputPassword" name="password" class="form-control" required>
+                            </div>
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                            <button class="btn btn-primary w-100" type="submit">Login</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- DERECHA: fondo azul completo con logo centrado -->
+                <div class="col-sm-6 d-none d-sm-flex align-items-center justify-content-center"
+                     style="background-color: #1f2937;">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo" style="width: 40%;">
+                </div>
+
             </div>
-        {% endif %}
-
-        <h1 class="h3 mb-3 font-weight-normal">
-            {{ 'login.heading'|trans }}
-        </h1>
-        <label for="inputEmail">{{ 'login.email'|trans }}</label>
-        <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control"
-               autocomplete="email" required autofocus>
-        <label for="inputPassword">{{ 'login.password'|trans }}</label>
-        <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password"
-               required>
-
-        <div class="checkbox mb-3">
-            <label>
-                <input type="checkbox" name="_remember_me">
-                {{ 'login.remember_me'|trans }}
-            </label>
         </div>
+    </section>
 
-        <input type="hidden" name="_csrf_token"
-               value="{{ csrf_token('authenticate') }}"
-        >
+    <style>
+        /* Altura total */
+        .vh-100 {
+            height: 100vh;
+        }
 
-        <button class="btn btn-lg btn-primary" type="submit">
-            {{ 'login.submit'|trans }}
-        </button>
-    </form>
+        /* Labels flotantes estilo Material */
+        .form-outline {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-outline input {
+            height: calc(3rem + 2px);
+        }
+
+        .form-outline label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 1rem;
+            pointer-events: none;
+            transition: 0.2s;
+        }
+
+        .form-outline input:focus + label,
+        .form-outline input:not(:placeholder-shown) + label {
+            transform: translateY(-50%) scale(0.8);
+            top: -0.5rem;
+            left: 0.75rem;
+            color: #20467b;
+            background-color: white;
+            padding: 0 0.25rem;
+        }
+
+        /* Botón ancho full */
+        .d-grid button {
+            width: 100%;
+        }
+    </style>
 {% endblock %}
