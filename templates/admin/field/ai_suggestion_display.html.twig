@@ -1,0 +1,55 @@
+{% if field.value %}
+    <div class="card border" style="border-color: #dee2e6 !important;">
+        <div class="card-header" style="background-color: #f8f9fa; border-bottom: 1px solid #dee2e6;">
+            <strong><i class="fa fa-robot"></i> 💡 Análisis IA del caso</strong>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p class="mb-2"><strong>📋 Tipo detectado:</strong><br>
+                        <span class="badge"
+                              style="background-color: #e9ecef; color: #212529; border: 1px solid #adb5bd; font-weight: 600;">
+                            {{ field.value.tipo }}
+                        </span>
+                    </p>
+                    <p class="mb-2"><strong>🎯 Confianza:</strong><br>
+                        <span class="badge"
+                              style="background-color: {{ field.value.confianza == 'alta' ? '#d1f2eb' : '#fff3cd' }};
+                                      color: {{ field.value.confianza == 'alta' ? '#0a3622' : '#664d03' }};
+                                      border: 1px solid {{ field.value.confianza == 'alta' ? '#badbcc' : '#ffeeba' }};
+                                      font-weight: 600;">
+                            {{ field.value.confianza }}
+                        </span>
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <p class="mb-2"><strong>⏱️ Plazos urgentes:</strong><br>
+                        <small style="color: #495057;">{{ field.value.plazos_urgentes }}</small>
+                    </p>
+                </div>
+            </div>
+
+            <p class="mb-2"><strong>📄 Documentos sugeridos:</strong></p>
+            <ul class="mb-3" style="font-size: 0.9rem; color: #212529;">
+                {% for doc in field.value.documentos_necesarios %}
+                    <li>{{ doc }}</li>
+                {% endfor %}
+            </ul>
+
+            <div class="alert alert-light border mb-2" style="background-color: #f8f9fa;">
+                <p class="mb-1"><strong>📝 Observaciones:</strong></p>
+                <small style="color: #495057;">{{ field.value.observaciones }}</small>
+            </div>
+
+            <div class="alert border-0 mb-0" style="background-color: #cfe2ff;">
+                <p class="mb-1"><strong>🚀 Siguiente paso recomendado:</strong></p>
+                <small style="color: #052c65; font-weight: 600;">{{ field.value.siguiente_paso }}</small>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-light border" style="background-color: #f8f9fa;">
+        <i class="fa fa-info-circle" style="color: #6c757d;"></i>
+        <span style="color: #6c757d;">No se ha generado análisis IA para este caso</span>
+    </div>
+{% endif %}

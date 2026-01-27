@@ -124,7 +124,10 @@ class CaseAIService
         - Los documentos deben ser un ARRAY de 4-5 strings separados
         - NO sugieras \"rellenar cuestionarios\" como siguiente paso
         - Sé concreto: \"Citar al beneficiario para revisar X\" es mejor que genéricos
-        - Enfócate en lo que el ESTUDIANTE debe hacer, no el beneficiario";
+        - Enfócate en lo que el ESTUDIANTE debe hacer, no el beneficiario
+        - En el campo \"siguiente_paso\", especifica una acción concreta que pueda realizar el ESTUDIANTE DE DERECHO o el TUTOR de la clínica.
+        - Para casos PENITENCIARIOS: el siguiente paso puede ser \"Solicitar visita al centro penitenciario\" o \"Preparar documentación para la solicitud\" o \"Contactar con el abogado del beneficiario\".
+        - NO sugieras citar al beneficiario si está en prisión.";
     }
 
     private function callGroq(string $prompt): array
