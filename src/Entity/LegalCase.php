@@ -29,6 +29,9 @@ class LegalCase
         maxMessage: 'La descripción no puede superar los {{ limit }} caracteres.')]
     private ?string $description = null;
 
+    #[ORM\Column(type: 'json', nullable: true)]
+    private ?array $aiSuggestion = null;
+
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: true)]
     private ?Student $assignedStudent = null;
@@ -83,6 +86,17 @@ class LegalCase
     public function getDescriptionPlain(): ?string
     {
         return strip_tags($this->description);
+    }
+
+    public function getAiSuggestion(): ?array
+    {
+        return $this->aiSuggestion;
+    }
+
+    public function setAiSuggestion(?array $aiSuggestion): self
+    {
+        $this->aiSuggestion = $aiSuggestion;
+        return $this;
     }
 
     public function getAssignedStudent(): ?Student

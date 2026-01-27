@@ -1,0 +1,148 @@
+{% extends '@EasyAdmin/crud/field/textarea.html.twig' %}
+
+{% block form_widget %}
+    {# Renderizar el textarea original #}
+    {{ parent() }}
+
+    <div class="mt-2">
+        <button
+                type="button"
+                id="btn-analyze-case-ai"
+                class="btn btn-info btn-sm"
+        >
+            <i class="fa fa-robot"></i> 🤖 Analizar caso con IA
+        </button>
+        <small class="text-muted ms-2">Groq - análisis jurídico automático</small>
+    </div>
+
+    <div id="ai-suggestion-box" style="display: none;" class="alert alert-info mt-3">
+        <h6 class="alert-heading">
+            <i class="fa fa-lightbulb"></i> 💡 Sugerencia de la IA
+        </h6>
+        <div id="ai-suggestion-content"></div>
+        <hr>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-close-ai">
+            Cerrar
+        </button>
+    </div>
+
+    <input type="hidden" name="LegalCase[aiSuggestion]" id="ai-suggestion-data">
+
+    <script>
+        (function () {
+            const btnAnalyze = document.getElementById('btn-analyze-case-ai');
+            const aiBox = document.getElementById('ai-suggestion-box');
+            const aiContent = document.getElementById('ai-suggestion-content');
+            const aiDataInput = document.getElementById('ai-suggestion-data');
+            const btnClose = document.getElementById('btn-close-ai');
+
+            // Buscar el textarea de description
+            const descriptionField = document.querySelector('textarea[name*="description"]');
+
+            if (!btnAnalyze || !descriptionField) {
+                console.error('No se encontró el botón o el textarea');
+                return;
+            }
+
+            console.log('✅ IA Button cargado correctamente');
+
+            btnAnalyze.addEventListener('click', async function () {
+                const description = descriptionField.value.trim();
+
+                if (!description) {
+                    alert('Por favor, escribe primero una descripción del caso');
+                    return;
+                }
+
+                console.log('📤 Enviando a la IA:', description.substring(0, 50) + '...');
+
+                // Deshabilitar botón
+                btnAnalyze.disabled = true;
+                btnAnalyze.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Analizando...';
+
+                try {
+                    const response = await fetch('/api/case/analyze', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({description: description})
+                    });
+
+                    const data = await response.json();
+                    console.log('📥 Respuesta de la IA:', data);
+
+                    if (data.success && data.analysis) {
+                        const analysis = data.analysis;
+
+                        // Guardar en campo oculto
+                        aiDataInput.value = JSON.stringify(analysis);
+
+                        // Mostrar resultados
+                        aiContent.innerHTML = `
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Tipo de caso:</strong>
+                                    <span class="badge bg-primary">${analysis.tipo}</span>
+                                </p>
+                                <p><strong>Confianza:</strong>
+                                    <span class="badge bg-${analysis.confianza === 'alta' ? 'success' : 'warning'}">${analysis.confianza}</span>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Plazos urgentes:</strong><br>
+                                    <small>${analysis.plazos_urgentes}</small>
+                                </p>
+                            </div>
+                        </div>
+
+                        <p><strong>Documentos necesarios:</strong></p>
+                        <ul class="mb-2">
+                            ${analysis.documentos_necesarios.map(doc => `<li>${doc}</li>`).join('')}
+                        </ul>
+
+                        <p><strong>Observaciones:</strong><br>
+                            <small>${analysis.observaciones}</small>
+                        </p>
+
+                        <p><strong>Siguiente paso:</strong><br>
+                            <small class="text-primary">${analysis.siguiente_paso}</small>
+                        </p>
+                    `;
+
+                        aiBox.style.display = 'block';
+                        aiBox.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+
+                        // Auto-rellenar tipo de caso
+                        const typeSelect = document.querySelector('select[name*="type"]');
+                        if (typeSelect) {
+                            console.log('🔍 Buscando tipo:', analysis.tipo);
+                            const option = Array.from(typeSelect.options).find(
+                                opt => opt.text.toLowerCase().includes(analysis.tipo.toLowerCase())
+                            );
+                            if (option) {
+                                console.log('✅ Tipo autoseleccionado:', option.text);
+                                typeSelect.value = option.value;
+                                typeSelect.dispatchEvent(new Event('change'));
+                            }
+                        }
+
+                    } else {
+                        alert('Error: ' + (data.error || 'Error desconocido'));
+                    }
+
+                } catch (error) {
+                    console.error('❌ Error:', error);
+                    alert('Error al conectar con la IA: ' + error.message);
+                } finally {
+                    btnAnalyze.disabled = false;
+                    btnAnalyze.innerHTML = '<i class="fa fa-robot"></i> 🤖 Analizar caso con IA';
+                }
+            });
+
+            if (btnClose) {
+                btnClose.addEventListener('click', function () {
+                    aiBox.style.display = 'none';
+                });
+            }
+        })();
+    </script>
+{% endblock %}

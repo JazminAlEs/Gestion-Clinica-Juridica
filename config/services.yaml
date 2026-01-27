@@ -6,6 +6,7 @@
 parameters:
   uploads_directory: '%kernel.project_dir%/public/uploads'
   reports_directory: '%kernel.project_dir%/var/reports'
+  app.groq_api_key: '%env(GROQ_API_KEY)%'
 
 services:
   App\EventSubscriber\CalendarSubscriber: ~
@@ -30,6 +31,10 @@ services:
       - '../src/DependencyInjection/'
       - '../src/Entity/'
       - '../src/Kernel.php'
+
+  App\Service\CaseAIService:
+    arguments:
+      $params: '@parameter_bag'
 
   # add more service definitions when explicit configuration is needed
   # please note that last definitions always *replace* previous ones

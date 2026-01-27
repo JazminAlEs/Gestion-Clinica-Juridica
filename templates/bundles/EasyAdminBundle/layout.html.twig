@@ -1,0 +1,183 @@
+{% extends '@!EasyAdmin/layout.html.twig' %}
+
+{% block configured_body_contents %}
+    {{ parent() }}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('🔍 Script de IA cargado');
+
+            // ✅ CAMBIO: Detectar URL con guiones
+            if (!window.location.href.includes('legal-case')) {
+                console.log('⚠️ No es una página de casos');
+                return;
+            }
+
+            console.log('✅ Es una página de casos');
+
+            const descriptionField = document.querySelector('textarea[name*="description"]');
+            if (!descriptionField) {
+                console.log('⚠️ No se encontró el textarea de descripción');
+                return;
+            }
+
+            console.log('✅ Textarea encontrado:', descriptionField);
+
+            // Crear botón e inyectarlo después del textarea
+            const wrapper = descriptionField.closest('.form-group');
+            if (!wrapper) {
+                console.log('⚠️ No se encontró el wrapper del formulario');
+                return;
+            }
+
+            console.log('✅ Wrapper encontrado');
+
+            const btnContainer = document.createElement('div');
+            btnContainer.className = 'mt-3 mb-2';
+            btnContainer.innerHTML = `
+                <button type="button" id="btn-analyze-case-ai" class="btn btn-info"
+                    style="border: 2px solid #83a0a5;
+                           box-shadow: 0 4px 6px #20467b;
+                           transition: all 0.3s ease;"
+                    onmouseover="this.style.boxShadow='0 6px 12px rgba(13, 202, 240, 0.5)'; this.style.transform='translateY(-2px)'"
+                    onmouseout="this.style.boxShadow='0 4px 6px rgba(13, 202, 240, 0.3)'; this.style.transform='translateY(0)'">
+                    <i class="fa fa-magic me-2"></i>
+                    <strong>Analizar caso con IA  🤖</strong>
+                </button>
+            `;
+
+
+            const aiBox = document.createElement('div');
+            aiBox.id = 'ai-suggestion-box';
+            aiBox.style.display = 'none';
+            aiBox.className = 'alert alert-info mt-3';
+            aiBox.innerHTML = `
+            <h6 class="alert-heading">
+                <i class="fa fa-lightbulb"></i> 💡 Sugerencia de la IA
+            </h6>
+            <div id="ai-suggestion-content"></div>
+            <hr>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-close-ai">Cerrar</button>
+        `;
+
+            const hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.name = 'LegalCase[aiSuggestion]';
+            hiddenInput.id = 'ai-suggestion-data';
+
+            wrapper.appendChild(btnContainer);
+            wrapper.appendChild(aiBox);
+            wrapper.appendChild(hiddenInput);
+
+            console.log('✅ IA Button inyectado correctamente');
+
+            // Event listener del botón
+            document.getElementById('btn-analyze-case-ai').addEventListener('click', async function () {
+                const description = descriptionField.value.trim();
+
+                if (!description) {
+                    alert('Por favor, escribe primero una descripción del caso');
+                    return;
+                }
+
+                console.log('📤 Enviando a la IA:', description.substring(0, 50) + '...');
+
+                this.disabled = true;
+                this.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Analizando...';
+
+                try {
+                    const response = await fetch('/api/case/analyze', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({description: description})
+                    });
+
+                    const data = await response.json();
+                    console.log('📥 Respuesta de la IA:', data);
+
+                    if (data.success && data.analysis) {
+                        const analysis = data.analysis;
+
+                        document.getElementById('ai-suggestion-data').value = JSON.stringify(analysis);
+
+                        document.getElementById('ai-suggestion-content').innerHTML = `
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <p class="mb-2"><strong>📋 Tipo de caso:</strong><br>
+                                    <span class="badge" style="background-color: #f8f9fa; color: #495057; border: 1px solid #dee2e6; font-weight: 500;">
+                                        ${analysis.tipo}
+                                    </span>
+                                </p>
+                                <p class="mb-2"><strong>🎯 Confianza:</strong><br>
+                                    <span class="badge" style="background-color: ${analysis.confianza === 'alta' ? '#d1f2eb' : '#fff3cd'};
+                                                               color: ${analysis.confianza === 'alta' ? '#0f5132' : '#856404'};
+                                                               border: 1px solid ${analysis.confianza === 'alta' ? '#badbcc' : '#ffeeba'};
+                                                               font-weight: 500;">
+                                        ${analysis.confianza}
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-2"><strong>⏱️ Plazos urgentes:</strong><br>
+                                    <small class="text-muted">${analysis.plazos_urgentes}</small>
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="mb-2"><strong>📄 Documentos necesarios:</strong></p>
+                        <ul class="mb-3" style="font-size: 0.9rem;">
+                            ${analysis.documentos_necesarios.map(doc => `<li>${doc}</li>`).join('')}
+                        </ul>
+
+                        <div class="alert alert-light border mb-2" style="background-color: #f8f9fa;">
+                            <p class="mb-1"><strong>📝 Observaciones:</strong></p>
+                            <small>${analysis.observaciones}</small>
+                        </div>
+
+                        <div class="alert alert-info border-0 mb-0" style="background-color: #e7f3ff;">
+                            <p class="mb-1"><strong>🚀 Siguiente paso:</strong></p>
+                            <small><strong>${analysis.siguiente_paso}</strong></small>
+                        </div>
+                    `;
+
+
+                        document.getElementById('ai-suggestion-box').style.display = 'block';
+                        document.getElementById('ai-suggestion-box').scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'nearest'
+                        });
+
+                        // Auto-rellenar tipo
+                        const typeSelect = document.querySelector('select[id*="type"]');
+                        if (typeSelect) {
+                            console.log('🔍 Buscando tipo:', analysis.tipo);
+                            setTimeout(function () {
+                                const option = Array.from(typeSelect.options).find(
+                                    opt => opt.text.toLowerCase().includes(analysis.tipo.toLowerCase())
+                                );
+                                if (option) {
+                                    console.log('✅ Tipo autoseleccionado:', option.text);
+                                    typeSelect.value = option.value;
+                                    typeSelect.dispatchEvent(new Event('change'));
+                                }
+                            }, 500);
+                        }
+                    } else {
+                        alert('Error: ' + (data.error || 'Error desconocido'));
+                    }
+
+                } catch (error) {
+                    console.error('❌ Error:', error);
+                    alert('Error al conectar con la IA: ' + error.message);
+                } finally {
+                    this.disabled = false;
+                    this.innerHTML = '<i class="fa fa-robot"></i> 🤖 Analizar caso con IA';
+                }
+            });
+
+            document.getElementById('btn-close-ai').addEventListener('click', function () {
+                document.getElementById('ai-suggestion-box').style.display = 'none';
+            });
+        });
+    </script>
+{% endblock %}

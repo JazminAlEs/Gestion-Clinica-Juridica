@@ -20,6 +20,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
 use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
@@ -177,8 +178,11 @@ class LegalCaseCrudController extends AbstractCrudController
 
             FormField::addPanel('common.basic_data')->setColumns(6),
             TextField::new('title')->setLabel('legal_case.title'),
-            TextEditorField::new('description')->setLabel('legal_case.description'),
+            TextareaField::new('description')
+                ->setLabel('legal_case.description')
+                ->setFormTypeOption('attr', ['rows' => 8]),
 
+            FormField::addTab('legal_case.relationships'),
             FormField::addPanel('legal_case.relationships')->setColumns(6),
             AssociationField::new('assignedStudent')->setLabel('legal_case.student')->autocomplete(),
             AssociationField::new('assignedProfessor')->setLabel('legal_case.professor')->autocomplete(),
@@ -235,6 +239,12 @@ class LegalCaseCrudController extends AbstractCrudController
                 ->setLabel('legal_case.description')
                 ->setTemplatePath('admin/field/plain_text.html.twig'),
 
+            Field::new('aiSuggestion')
+                ->setLabel('Análisis IA')
+                ->setTemplatePath('admin/field/ai_suggestion_display.html.twig')
+                ->hideOnIndex(),
+
+            FormField::addTab('legal_case.relationships'),
             FormField::addPanel('legal_case.relationships')->setColumns(6),
             AssociationField::new('assignedStudent')->setLabel('legal_case.student')->autocomplete(),
             AssociationField::new('assignedProfessor')->setLabel('legal_case.professor')->autocomplete(),
@@ -283,6 +293,8 @@ class LegalCaseCrudController extends AbstractCrudController
             return;
         }
 
+        $this->handleAISuggestion($entityInstance);
+
         $this->handleFileUploads($entityInstance);
         parent::persistEntity($entityManager, $entityInstance);
     }
@@ -293,6 +305,8 @@ class LegalCaseCrudController extends AbstractCrudController
             parent::updateEntity($entityManager, $entityInstance);
             return;
         }
+
+        $this->handleAISuggestion($entityInstance);
 
         $this->handleFileUploads($entityInstance);
         parent::updateEntity($entityManager, $entityInstance);
@@ -333,6 +347,19 @@ class LegalCaseCrudController extends AbstractCrudController
             $fileEntity->setSize($size);
 
             $legalCase->addFile($fileEntity);
+        }
+    }
+
+    private function handleAISuggestion(LegalCase $legalCase): void
+    {
+        $request = $this->getContext()->getRequest();
+        $data = $request->request->all('LegalCase');
+
+        if (isset($data['aiSuggestion']) && !empty($data['aiSuggestion'])) {
+            $aiSuggestion = json_decode($data['aiSuggestion'], true);
+            if ($aiSuggestion) {
+                $legalCase->setAiSuggestion($aiSuggestion);
+            }
         }
     }
 }
